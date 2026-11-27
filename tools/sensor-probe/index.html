@@ -81,7 +81,7 @@ async function probe() {
       events: t.length,
       measuredHz: +((t.length - 1) / span).toFixed(2),
       gapMsMedian: +pct(gaps, 0.5).toFixed(2), gapMsP95: +pct(gaps, 0.95).toFixed(2), gapMsMax: +Math.max(...gaps).toFixed(2),
-      reportedIntervalMs: reported.length ? +pct(reported, 0.5).toFixed(3) : null,
+      reportedInterval: reported.length ? +pct(reported, 0.5).toFixed(3) : null,
       withGravityEvents: withGravity, withoutGravityEvents: withoutGravity,
     };
   } else if (perm === 'granted') errors.push(`motion: only ${t.length} events in ${SECONDS} s (no accelerometer, or the page lost focus)`);

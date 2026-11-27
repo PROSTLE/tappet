@@ -1,0 +1,11 @@
+{
+ "measured": "2026-11-28",
+ "device": "iPhone, iOS 27.0.1, Chrome for iOS 154 (WebKit engine)",
+ "note": "deviceId and groupId removed. reportedInterval is the raw DeviceMotionEvent.interval: iOS reports it in SECONDS (0.017 = 17 ms), unlike the spec's milliseconds.",
+ "secureContext": true,
+ "seconds": 15,
+ "motionPermission": "granted",
+ "audio": { "contextSampleRate": 16000, "trackSampleRate": 44100, "echoCancellation": false },
+ "motion": { "events": 904, "measuredHz": 59.93, "gapMsMedian": 17, "gapMsP95": 18, "gapMsMax": 38,
+             "reportedInterval": 0.017, "withGravityEvents": 904, "withoutGravityEvents": 904 }
+}

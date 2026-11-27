@@ -8,6 +8,18 @@ It uses only the anomaly path of the core: `windowFeatures` → `learnNormal` �
 
 Before writing code, open `tools/sensor-probe/` on the target phones and copy the measured motion rate and audio sample rate into `config.json`.
 
+### Measured on target phones (`tools/sensor-probe/results/`)
+
+| Phone | Motion rate | Gap median / p95 / max | Audio: track / AudioContext |
+|---|---|---|---|
+| iPhone, iOS 27.0.1, Chrome for iOS (WebKit) | **59.9 Hz** | 17 / 18 / 38 ms | 44,100 Hz / **16,000 Hz** |
+| Android | _not measured yet_ | | |
+
+What this means for the design:
+- Motion at 60 Hz sees vibration only below about **30 Hz** (Nyquist). A table fan at 1,200–1,400 rpm turns at 20–23 Hz, so a coin on a blade (imbalance at 1x running speed) is inside the visible range, but close to the edge. Higher-frequency signatures come from the microphone only.
+- A default `AudioContext` on this iPhone ran at **16 kHz**, although the microphone track is 44.1 kHz, so the spectrum stops at 8 kHz. The app must request `new AudioContext({ sampleRate: <track sampleRate> })`, read back `ctx.sampleRate`, and compute band edges from the rate it actually got.
+- iOS reports `DeviceMotionEvent.interval` in **seconds** (0.017), not milliseconds. Never use `interval`; measure the rate from event timestamps.
+
 ## Requirements
 
 ### Requirement 1: Sensor start
@@ -19,6 +31,8 @@ Before writing code, open `tools/sensor-probe/` on the target phones and copy th
 2. IF a permission is denied THE SYSTEM SHALL say which one, and SHALL offer accelerometer-only or microphone-only mode instead of failing silently.
 3. WHILE listening THE SYSTEM SHALL show the **measured** motion event rate (events per second over the last 5 s) and the audio sample rate, not assumed values.
 4. IF the measured motion rate is below `config.json.minMotionHz` THE SYSTEM SHALL warn that only low-frequency changes are visible.
+5. THE SYSTEM SHALL create the `AudioContext` with the microphone track's `sampleRate`, read back `ctx.sampleRate`, and derive every band edge from that value, never from a constant.
+6. THE SYSTEM SHALL measure the motion rate from event timestamps and SHALL NOT use `DeviceMotionEvent.interval` (iOS reports it in seconds).
 
 ### Requirement 2: Window features (core-signal addition)
 
