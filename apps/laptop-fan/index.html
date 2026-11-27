@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a6b5a">
+<title>Laptop Fan</title>
+<style>
+  :root {
+    --bg:#f7f6f2; --fg:#1c1c1a; --muted:#6a6963; --card:#ffffff; --line:#e2e0d8; --grid:#ecebe4;
+    --accent:#1a6b5a; --ok:#2e7d4f; --bad:#b3261e; --warn:#9a6a00; --bar:rgba(26,107,90,.35);
+  }
+  @media (prefers-color-scheme: dark) { :root {
+    --bg:#141412; --fg:#ebeae4; --muted:#a19f97; --card:#1d1d1a; --line:#33322d; --grid:#272622;
+    --accent:#3ecfb0; --ok:#5cc08a; --bad:#ef6b62; --warn:#e0b44a; --bar:rgba(62,207,176,.40);
+  } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,-apple-system,sans-serif; }
+  main { max-width:620px; margin:0 auto; padding:18px 16px 48px; }
+  h1 { margin:0; font-size:1.5rem; }
+  .lede { margin:2px 0 0; color:var(--muted); }
+  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin:14px 0; }
+  h2 { font-size:1.02rem; margin:0 0 8px; }
+  button { font:inherit; font-weight:600; padding:12px 16px; border-radius:11px; border:0; background:var(--accent); color:#fff; width:100%; margin-top:8px; cursor:pointer; }
+  button:disabled { opacity:.45; cursor:default; }
+  dl { display:grid; grid-template-columns:1fr auto; gap:4px 12px; margin:0; }
+  dt { color:var(--muted); }
+  dd { margin:0; text-align:right; font-variant-numeric:tabular-nums; }
+  label.field { display:block; font-size:.85rem; color:var(--muted); margin-top:8px; }
+  label.field input { display:block; width:100%; font:inherit; color:var(--fg); background:var(--bg); border:1px solid var(--line); border-radius:9px; padding:9px 10px; margin-top:3px; }
+  label.check { display:flex; gap:10px; align-items:flex-start; margin-top:10px; font-size:.92rem; }
+  label.check input { width:20px; height:20px; margin-top:2px; flex:none; }
+  .progress { height:8px; background:var(--grid); border-radius:99px; overflow:hidden; margin-top:10px; }
+  .progress i { display:block; height:100%; width:0; background:var(--accent); transition:width .3s; }
+  .phase { font-size:.88rem; color:var(--muted); margin-top:6px; min-height:1.3em; }
+  .verdict { font-size:1.45rem; font-weight:700; margin:6px 0 2px; }
+  .verdict.same { color:var(--ok); }
+  .verdict.changed { color:var(--bad); }
+  .note { font-size:.86rem; color:var(--muted); margin:6px 0 0; }
+  .warn { color:var(--warn); }
+  .err { color:var(--bad); }
+  svg { width:100%; height:auto; display:block; margin-top:8px; }
+  svg text { fill:var(--muted); font-size:10px; }
+  ul.history { list-style:none; padding:0; margin:0; }
+  ul.history li { border-top:1px solid var(--line); padding:7px 0; font-size:.9rem; }
+  ul.history li:first-child { border-top:0; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:99px; font-size:.78rem; font-weight:600; margin-right:6px; }
+  .pill.same { background:color-mix(in srgb, var(--ok) 18%, transparent); color:var(--ok); }
+  .pill.changed { background:color-mix(in srgb, var(--bad) 18%, transparent); color:var(--bad); }
+  footer { color:var(--muted); font-size:.8rem; text-align:center; margin-top:18px; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Laptop Fan</h1>
+  <p class="lede">Put your laptop's microphone close to its fan vent. The app learns what normal fan noise sounds like, then a 30-second listen on later rounds says "same as normal" or "changed since &lt;date&gt;".</p>
+
+  <section>
+    <h2>1. Microphone</h2>
+    <button id="start">Start listening</button>
+    <dl style="margin-top:10px">
+      <dt>Audio rate (microphone track / processing context)</dt><dd id="audioHz">—</dd>
+      <dt>Windows dropped (no spectra in window)</dt><dd id="dropped">0</dd>
+    </dl>
+    <p class="note" id="sensorNote"></p>
+  </section>
+
+  <section>
+    <h2>2. Machine and spot</h2>
+    <label class="field">Machine <input id="machine" list="machines" placeholder="e.g. MacBook Pro 2023" autocomplete="off"></label>
+    <datalist id="machines"></datalist>
+    <label class="field">Spot <input id="spot" placeholder="e.g. left vent, bottom" autocomplete="off"></label>
+    <dl style="margin-top:10px">
+      <dt>Normal learned</dt><dd id="learnedAt">not yet</dd>
+      <dt>Alarm floor</dt><dd id="minP">—</dd>
+      <dt>Status</dt><dd id="status">—</dd>
+    </dl>
+    <p class="note" id="storeNote"></p>
+  </section>
+
+  <section>
+    <h2>3. Learn normal</h2>
+    <p class="note" id="learnText"></p>
+    <label class="check"><input type="checkbox" id="quick"> <span id="quickText"></span></label>
+    <button id="learn" disabled>Learn normal</button>
+    <div class="progress"><i id="learnBar"></i></div>
+    <div class="phase" id="learnPhase"></div>
+  </section>
+
+  <section>
+    <h2>4. Listen</h2>
+    <label class="check">
+      <input type="checkbox" id="knownNormal">
+      <span>I know this machine is running normally right now. Count this listen toward the false-alarm check.</span>
+    </label>
+    <button id="listen" disabled></button>
+    <div class="progress"><i id="listenBar"></i></div>
+    <div class="phase" id="listenPhase"></div>
+    <div class="verdict" id="verdict"></div>
+    <p class="note" id="verdictNote"></p>
+    <svg id="chart" viewBox="0 0 600 170" role="img" aria-label="Surprise per second and CUSUM"></svg>
+    <p class="note" id="chartNote"></p>
+  </section>
+
+  <section>
+    <h2>5. Is the false-alarm promise kept?</h2>
+    <dl id="faStats"><dt>Known-normal listens</dt><dd>0</dd></dl>
+    <p class="note" id="faNote"></p>
+  </section>
+
+  <section>
+    <h2>History for this machine and spot</h2>
+    <ul class="history" id="history"><li class="note">No listens yet.</li></ul>
+  </section>
+
+  <footer>Tappet · Laptop Fan · <a href="../../">home</a></footer>
+</main>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>

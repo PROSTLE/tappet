@@ -1,0 +1,29 @@
+{
+  "app": "laptop-fan",
+  "title": "Laptop Fan",
+  "windowSeconds": 1,
+  "decimals": 4,
+  "learn": {
+    "fitSeconds": 60,
+    "calSeconds": 120
+  },
+  "quickLearn": {
+    "fitSeconds": 20,
+    "calSeconds": 40
+  },
+  "listenSeconds": 30,
+  "alpha": 0.05,
+  "cusum": {
+    "k": 2,
+    "h": 6,
+    "on": "surprise = -ln(p) per window"
+  },
+  "cusumNote": "k = 2, h = 6 chosen by simulation with independent windows: at most 0.4% false alarms per 30 s listen (n = 120 calibration windows), a strong change detected in 3 s. Real windows are correlated, so the app shows the observed rate.",
+  "audio": {
+    "fftSize": 2048,
+    "bands": 6,
+    "minHz": 200,
+    "snapshotsPerWindow": 8,
+    "floorDb": -160
+  }
+}
