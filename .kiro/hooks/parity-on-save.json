@@ -4,13 +4,14 @@
     {
       "name": "parity-on-save",
       "description": "Any edit to core/ re-runs the parity and property tests. A mismatch with the Python oracle is sent back to the agent as an error.",
-      "trigger": "FileSave",
+      "trigger": "PostFileSave",
       "matcher": "core.*[.]mjs$",
       "action": {
         "type": "command",
         "command": "npm test --silent"
       },
-      "timeout": 120
+      "timeout": 120,
+      "enabled": true
     }
   ]
 }

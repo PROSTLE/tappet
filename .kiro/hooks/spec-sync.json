@@ -4,9 +4,13 @@
     {
       "name": "spec-sync",
       "description": "When a requirements file changes, ask the agent to list tests that no longer match it.",
-      "trigger": "FileSave",
+      "trigger": "PostFileSave",
       "matcher": "[.]kiro.*specs.*requirements[.]md$",
-      "action": { "type": "agent", "prompt": "A spec requirements file just changed. Compare it with tests/*.test.mjs and list every acceptance criterion that has no test, and every test that no longer matches a criterion. Do not edit code; only report." }
+      "action": {
+        "type": "agent",
+        "prompt": "A spec requirements file just changed. Compare it with tests/*.test.mjs and list every acceptance criterion that has no test, and every test that no longer matches a criterion. Do not edit code; only report."
+      },
+      "enabled": true
     }
   ]
 }
