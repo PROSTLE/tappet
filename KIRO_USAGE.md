@@ -7,7 +7,7 @@ Fill this in as you go; the write-up quotes these counts. Judges include Kiro's 
 | Specs (EARS requirements → design → tasks) | `.kiro/specs/*` | specs: 3 core + 2 apps (requirements written by hand; design + tasks by Kiro); tasks completed: _ |
 | Property-based tests (Kiro spec correctness, IDE) | `tests/properties.test.mjs` | properties: 8; failures caught: _ (list each below) |
 | Steering | `.kiro/steering/` | `numerics.md` (always), `apps.md` (fileMatch apps/**), `product.md` (manual) |
-| Hooks | `.kiro/hooks/` | Kiro 1.5.49 needed trigger `PostFileSave` (docs also say `FileSave`, which does not load). 28 Nov: parity-on-save fired on saving `core/decide.mjs`, 29 passing. parity-on-save runs: 1+; failures caught: _; no-fakes blocks: _ |
+| Hooks | `.kiro/hooks/` | 4 hooks: `parity-on-save`, `no-fakes-on-save`, `spec-sync` (PostFileSave, agent prompt) and `tests-on-stop` (Stop, command). **28 Nov, 02:50, real catch:** asked Kiro's agent to change `rulLower <= need` to `<` in `core/decide.mjs`; on save `parity-on-save` made it run `npm test`, it quoted the failing test `decide: boundary is inclusive and matches the oracle vectors` (`false !== true`), reverted to `<=`, re-ran: 29 pass. `tests-on-stop` then ran. 0.31 credits, 1 min 35 s. Failures caught: 1; no-fakes blocks: 0 |
 | Custom agent `new-app` | `.kiro/agents/new-app.json` | third app scaffolded live in: _ s |
 | Custom agent `reviewer` + kiro-cli in CI | `.github/workflows/ci.yml` | PR reviews posted: _; real bugs caught: _ |
 | MCP | _ | _ |
@@ -20,6 +20,13 @@ Fill this in as you go; the write-up quotes these counts. Judges include Kiro's 
 
 ## PBT failures caught
 1. _
+
+## What we learned about Kiro 1.5.49 hooks (worth a line in the write-up)
+1. The trigger has to be `PostFileSave`; `FileSave` does not load.
+2. These `.kiro/hooks/*.json` hooks run inside a Kiro chat session, when the **agent** saves a file. A save you make by hand in the editor does not fire them. (An earlier line here said a hand save fired the parity hook; that was not true and has been removed.)
+3. For `PostFileSave` and `PostToolUse`, a command hook's output is discarded (`sendStdout: false, sendStderr: false`), so a failing `npm test` was invisible to the agent. Fix: make save hooks agent-prompt hooks ("run `npm test` now…"), and use a `Stop` command hook as the hard gate, since a Stop hook exiting 1 sends its output back and the agent keeps working.
+4. Kiro's shell is Windows PowerShell 5.1: `&&` is a parse error, and `bash` resolves to WSL. The no-fakes check was ported to Node (`scripts/no_fakes.mjs`, `npm run no-fakes`) so it runs the same in Kiro, CI and Git Bash.
+5. Hooks showed "(disabled)" until the window was reloaded after the folder was trusted, even though the files said `"enabled": true`.
 
 ## One honest "Kiro got this wrong"
 _

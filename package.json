@@ -10,7 +10,7 @@
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "no-fakes": "bash scripts/no_fakes.sh core && bash scripts/no_fakes.sh apps",
+    "no-fakes": "node scripts/no_fakes.mjs core apps",
     "oracle": "bash reference/run_all.sh",
     "fixtures": "node reference/scripts/make_fixtures.mjs reference/data/cmapss reference/out reference/fixtures"
   },

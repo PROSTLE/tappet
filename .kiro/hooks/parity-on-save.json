@@ -3,14 +3,13 @@
   "hooks": [
     {
       "name": "parity-on-save",
-      "description": "Any edit to core/ re-runs the parity and property tests. A mismatch with the Python oracle is sent back to the agent as an error.",
+      "description": "Any agent edit to core/ makes the agent run the parity and property tests before it continues. (Kiro does not pass a PostFileSave command's output to the agent, so this is an agent-prompt hook.)",
       "trigger": "PostFileSave",
       "matcher": "core.*[.]mjs$",
       "action": {
-        "type": "command",
-        "command": "npm test --silent"
+        "type": "agent",
+        "prompt": "You just changed a file in core/. Run `npm test` now, before anything else. If any test fails, quote the failing test name, then fix the code in core/ until all tests pass. Never edit tests/ or reference/ to make a test pass."
       },
-      "timeout": 120,
       "enabled": true
     }
   ]

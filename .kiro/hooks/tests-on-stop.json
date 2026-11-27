@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "tests-on-stop",
+      "description": "Hard gate: when the agent finishes a turn, run the full test suite. If it fails (exit 1), Kiro sends the output back and the agent keeps working.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "npm test --silent"
+      },
+      "timeout": 120,
+      "enabled": true
+    }
+  ]
+}

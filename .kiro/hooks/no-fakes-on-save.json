@@ -3,14 +3,13 @@
   "hooks": [
     {
       "name": "no-fakes-on-save",
-      "description": "Blocks Math.random, literals assigned to model outputs, mock/fake data and empty catches in core/ and apps/.",
+      "description": "Any agent edit to core/ or apps/ makes the agent run the no-fakes check: no Math.random, hard-coded model outputs, mock data or empty catches.",
       "trigger": "PostFileSave",
       "matcher": "(core|apps).*[.](mjs|js|html)$",
       "action": {
-        "type": "command",
-        "command": "bash scripts/no_fakes.sh core && bash scripts/no_fakes.sh apps"
+        "type": "agent",
+        "prompt": "You just changed a file in core/ or apps/. Run `npm run no-fakes`. If it reports anything, remove the fake (Math.random, a hard-coded model output, mock data or an empty catch) and run it again until it is clean."
       },
-      "timeout": 30,
       "enabled": true
     }
   ]
