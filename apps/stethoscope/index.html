@@ -67,9 +67,12 @@
     <label class="field">Machine <input id="machine" list="machines" placeholder="e.g. hostel water pump" autocomplete="off"></label>
     <datalist id="machines"></datalist>
     <label class="field">Spot (mark it with tape) <input id="spot" placeholder="e.g. motor top, near the label" autocomplete="off"></label>
+    <label class="field">Photo of the spot (so the phone goes back to the same place) <input id="spotPhoto" type="file" accept="image/*" capture="environment"></label>
+    <img id="spotImg" alt="Photo of the spot" hidden style="display:block;max-width:180px;border-radius:8px;margin-top:8px">
+    <p class="note" id="photoNote"></p>
     <dl style="margin-top:10px">
       <dt>Normal learned</dt><dd id="learnedAt">not yet</dd>
-      <dt>Strictest alarm level reachable</dt><dd id="minP">–</dd>
+      <dt>Alarm floor</dt><dd id="minP">–</dd>
       <dt>Status</dt><dd id="status">–</dd>
     </dl>
     <p class="note" id="storeNote"></p>

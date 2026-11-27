@@ -19,6 +19,7 @@ export function buildFeatures(rows, window, decimals) {
   const x = w.map((r) => r.cycle - last.cycle);
   let sx = 0, sxx = 0;
   for (const v of x) { sx += v; sxx += v * v; }
+  if (Math.abs(sx) >= LIMIT || sxx >= LIMIT) throw new Error('integer range exceeded');
   const den = m * sxx - sx * sx;
   if (den >= LIMIT) throw new Error('integer range exceeded');
   const out = new Array(3 * S);

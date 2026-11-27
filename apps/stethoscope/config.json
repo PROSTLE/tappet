@@ -3,15 +3,43 @@
   "title": "Stethoscope",
   "windowSeconds": 1,
   "decimals": 4,
-  "learn": { "fitSeconds": 60, "calSeconds": 120 },
-  "quickLearn": { "fitSeconds": 20, "calSeconds": 40 },
+  "learn": {
+    "fitSeconds": 60,
+    "calSeconds": 120
+  },
+  "quickLearn": {
+    "fitSeconds": 20,
+    "calSeconds": 40
+  },
   "listenSeconds": 60,
   "alpha": 0.05,
-  "cusum": { "k": 2, "h": 6, "on": "surprise = -ln(p) per window" },
+  "cusum": {
+    "k": 2,
+    "h": 6,
+    "on": "surprise = -ln(p) per window"
+  },
   "cusumNote": "k = 2, h = 6 chosen by simulation with independent windows: at most 0.4% false alarms per 60 s listen (n = 120 calibration windows), a strong change detected in 3 s. Real windows are correlated, so the app shows the observed rate.",
-  "motion": { "minHz": 40, "minSamplesPerWindow": 10 },
-  "audio": { "fftSize": 2048, "bands": 6, "minHz": 60, "snapshotsPerWindow": 8, "floorDb": -160 },
+  "motion": {
+    "minHz": 40,
+    "minSamplesPerWindow": 10
+  },
+  "audio": {
+    "fftSize": 2048,
+    "bands": 6,
+    "minHz": 60,
+    "snapshotsPerWindow": 8,
+    "floorDb": -160
+  },
   "measured": {
-    "iphone-ios27-chrome": { "motionHz": 59.9, "audioTrackHz": 44100, "audioContextDefaultHz": 16000, "file": "tools/sensor-probe/results/iphone-ios27-chrome.json" }
+    "iphone-ios27-chrome": {
+      "motionHz": 59.9,
+      "audioTrackHz": 44100,
+      "audioContextDefaultHz": 16000,
+      "file": "tools/sensor-probe/results/iphone-ios27-chrome.json"
+    }
+  },
+  "photo": {
+    "maxPx": 480,
+    "jpegQuality": 0.7
   }
 }

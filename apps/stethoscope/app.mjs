@@ -7,7 +7,8 @@ const NS = 'http://www.w3.org/2000/svg';
 let cfg, store;
 let consumer = null;   // receives each finished window vector while learning or listening
 let current = null;    // record for the current machine + spot
-const sensors = { started: false, mode: null, motionTimes: [], buf: { x: [], y: [], z: [] }, spectra: [], analyser: null, audio: null, dropped: 0, ticks: 0, windowsSeen: 0, everMotion: false };
+const sensors = { started: false, mode: null, motionTimes: [], buf: { x: [], y: [], z: [] }, spectra: [], analyser: null, audio: null, dropped: 0, ticks: 0, windowsSeen: 0, everMotion: false, lowRateWarned: false };
+let pendingPhoto = null; // photo of the spot chosen before 'Learn normal'
 
 // ---------- storage: IndexedDB, or memory with a visible warning ----------
 async function openStore() {
@@ -124,6 +125,10 @@ function closeWindow() {
   const hz = measuredMotionHz();
   $('motionHz').textContent = hz === null ? (sensors.mode === 'audio' ? 'off' : 'no events') : `${hz.toFixed(1)} Hz`;
   $('motionHz').className = hz !== null && hz < cfg.motion.minHz ? 'warn' : '';
+  if (hz !== null && hz < cfg.motion.minHz && !sensors.lowRateWarned) {
+    sensors.lowRateWarned = true;
+    addNote(`Motion runs at ${hz.toFixed(1)} Hz, below ${cfg.motion.minHz} Hz, so the accelerometer only sees vibration below ${(hz / 2).toFixed(1)} Hz; faster changes come from the microphone.`, 'warn');
+  }
   if (sensors.mode === 'both' && !sensors.everMotion && sensors.windowsSeen >= 3) {
     setMode('audio', 'Motion permission was given but no motion events arrived (no accelerometer?), so it switched to microphone only.');
   }
@@ -159,13 +164,42 @@ function renderMachine() {
   }
   const n = current.normal.calScores.length;
   $('learnedAt').textContent = `${fmtDate(current.learnedAt)} (${MODES[current.mode]})`;
-  $('minP').textContent = `p = ${current.normal.minP.toFixed(4)} (1/${n + 1})`;
+  $('minP').textContent = `can't alarm below p = ${current.normal.minP.toFixed(4)} (1/${n + 1}) until more history`;
   const since = changedSince(current.listens);
   const last = current.listens[current.listens.length - 1];
   $('status').textContent = since ? `changed since ${fmtDate(since)}` : last ? `same as normal (${fmtDate(last.at)})` : 'no listens yet';
   $('status').className = since ? 'err' : '';
   renderHistory(current.listens);
   renderFalseAlarms(current.listens);
+  showPhoto(current.spotPhoto || null);
+}
+
+function showPhoto(url) {
+  $('spotImg').hidden = !url;
+  if (url) $('spotImg').src = url; else $('spotImg').removeAttribute('src');
+}
+
+// Photo of the spot, shrunk so it fits in IndexedDB next to the model.
+async function photoDataUrl(file) {
+  const bmp = await createImageBitmap(file);
+  const s = Math.min(1, cfg.photo.maxPx / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', cfg.photo.jpegQuality);
+}
+
+async function onPhoto() {
+  const file = $('spotPhoto').files[0];
+  if (!file) return;
+  let url;
+  try { url = await photoDataUrl(file); }
+  catch (e) { $('photoNote').textContent = `Photo not used: ${e.message}.`; $('photoNote').className = 'note warn'; return; }
+  showPhoto(url);
+  if (!current) { pendingPhoto = url; $('photoNote').textContent = 'Photo will be saved with the normal you learn next.'; $('photoNote').className = 'note'; return; }
+  current.spotPhoto = url;
+  try { await store.put(current); $('photoNote').textContent = 'Photo saved for this spot.'; $('photoNote').className = 'note'; }
+  catch (e) { $('photoNote').textContent = `Photo not saved: ${e.message}.`; $('photoNote').className = 'note warn'; }
 }
 
 function renderHistory(listens) {
@@ -214,7 +248,8 @@ function startLearn() {
     if (n < need) return;
     consumer = null;
     const normal = learn(windows, cfg, secs);
-    current = { key, machine, spot, mode: sensors.mode, normal, learnedAt: new Date().toISOString(), learnSeconds: secs, listens: [] };
+    current = { key, machine, spot, mode: sensors.mode, normal, learnedAt: new Date().toISOString(), learnSeconds: secs, listens: [], spotPhoto: pendingPhoto ?? current?.spotPhoto ?? null };
+    pendingPhoto = null;
     try { await store.put(current); $('learnPhase').textContent = 'Normal learned and saved on this phone.'; }
     catch (e) { $('learnPhase').textContent = `Normal learned, but not saved: ${e.message}.`; }
     await refreshMachineList();
@@ -288,6 +323,7 @@ async function main() {
   $('start').addEventListener('click', start);
   $('learn').addEventListener('click', startLearn);
   $('listen').addEventListener('click', startListen);
+  $('spotPhoto').addEventListener('change', onPhoto);
   for (const id of ['machine', 'spot']) { $(id).addEventListener('change', loadMachine); $(id).addEventListener('input', refreshButtons); }
   renderMachine();
 }
