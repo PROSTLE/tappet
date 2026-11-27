@@ -39,11 +39,12 @@ What this means for the design:
 **User story:** As a developer of a new app, I want window features in the core, so that a new sensor app reuses them instead of copying them.
 
 #### Acceptance criteria
-1. THE SYSTEM SHALL add `windowFeatures(samples, { decimals })` to `core/index.mjs`, returning `[rms, peak, crest]` for one window of samples, quantised first (same rule as `quantize`).
-2. THE SYSTEM SHALL add `bandEnergies(spectrum, { bands })` to `core/index.mjs`, returning the energy in each band of a magnitude spectrum, with band edges taken from config (6 log-spaced bands by default).
-3. For any window of identical samples, `crest` SHALL be 1 (or the stated value for an all-zero window) and `rms` SHALL equal `|sample|`.
-4. For any window, `peak >= rms >= 0`.
-5. WHEN a window is empty or holds a non-finite sample THE SYSTEM SHALL throw.
+1. THE SYSTEM SHALL add `windowFeatures(samples, { decimals })` to `core/index.mjs`, returning `[rms, peak, crest]` of the deviation from the window mean (so gravity and sensor offset drop out), quantised first (same rule as `quantize`).
+2. THE SYSTEM SHALL add `logBands(n, fMin, fMax)` and `bandEnergies(spectrumDb, { bands, sampleRate, fftSize, floorDb })` to `core/index.mjs`. `bandEnergies` returns the energy of each band in dB, with band edges from config and `fMax` from the measured `ctx.sampleRate`.
+3. For any window of identical samples, THE SYSTEM SHALL return `[0, 0, 0]`.
+4. For any window, `peak >= rms >= 0`, and `crest >= 1` whenever `rms > 0`.
+5. For any window, adding a constant offset SHALL NOT change the features.
+6. WHEN a window is empty or holds a non-finite sample, or a band contains no FFT bins, THE SYSTEM SHALL throw.
 
 ### Requirement 3: Learn normal
 

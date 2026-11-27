@@ -1,4 +1,4 @@
-# Stethoscope (Day 2, 1 Dec)
+# Stethoscope
 
 Phone app. Place the phone on a running machine at a marked spot. Learn normal (fit 60 s, calibrate 120 s), then a 60 s listen on later rounds says "same as normal" or "changed since <date>". Shows false alarms so far against the number expected.
 
@@ -7,3 +7,7 @@ Phone app. Place the phone on a running machine at a marked spot. Learn normal (
 - Must show the **measured** motion event rate and `minP` ("can't alarm below p = … until more history").
 - iOS: "Start listening" button calls `DeviceMotionEvent.requestPermission()`; HTTPS hosting required.
 - Gate: detects a coin taped to a fan blade.
+
+## Files
+- `index.html`, `app.mjs` (UI), `listen.mjs` (calculations, tested in `tests/apps.test.mjs`), `config.json` (every setting; CUSUM k = 2, h = 6 chosen by simulation).
+- Checked 28 Nov in headless Chrome with a synthetic microphone: falls back to microphone-only when no accelerometer exists, quick learn, 60 s listen, save, false-alarm check. Not yet checked on a real phone and fan.

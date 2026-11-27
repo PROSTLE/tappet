@@ -13,7 +13,9 @@ Fill this in as you go; the write-up quotes these counts. Judges include Kiro's 
 | MCP | _ | _ |
 
 ## Written outside Kiro (for honesty in the write-up)
-- Requirements files in `.kiro/specs/*/requirements.md`, the steering files, the hooks and the agent configs were drafted with Claude Code on 27 Nov; Kiro generates every design and tasks file and writes all of `core/` and `apps/`.
+- Requirements files in `.kiro/specs/*/requirements.md`, the steering files, the hooks and the agent configs were drafted with Claude Code on 27 Nov.
+- `core/` and both apps (`apps/engine-life`, `apps/stethoscope`) were written with Claude Code on 28 Nov and pass the 29 tests. **Do not claim Kiro wrote them.**
+- What Kiro does (fill in only what really happens): run the specs to produce `design.md` + `tasks.md` and check each task against the code; the save hooks (parity, no-fakes) on every edit; the `reviewer` agent on each change; the `new-app` agent scaffolding a third app (laptop-fan monitor) live in the video; any bug a Kiro property test or hook catches.
 - Oracle-side scripts, the sensor probe, the landing page and the Pages workflow: see `DISCLOSURE.md`.
 
 ## PBT failures caught

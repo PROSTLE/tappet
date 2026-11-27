@@ -1,0 +1,20 @@
+{
+  "app": "engine-life",
+  "title": "Engine Life",
+  "dataLabel": "NASA C-MAPSS FD001 test engines, simulated benchmark",
+  "files": {
+    "model": "../../reference/fixtures/model.compact.json",
+    "metrics": "../../reference/fixtures/metrics.json",
+    "engines": "./data/fd001_test.json",
+    "policyCurve": "./data/policy_curve.json"
+  },
+  "defaultUnit": 31,
+  "leadTimes": { "partsCycles": 10, "crewCycles": 5, "bufferCycles": 5 },
+  "lateLimits": [0, 1, 2, 5, 10],
+  "policyLabels": {
+    "tappet_lower_bound": "Tappet: 90% lower bound",
+    "point_no_interval": "Point estimate, no interval",
+    "fixed_interval": "Fixed interval",
+    "one_sensor_threshold": "One-sensor threshold"
+  }
+}

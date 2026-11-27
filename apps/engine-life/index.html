@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engine Life</title>
+<style>
+  :root {
+    --bg:#f7f6f2; --fg:#1c1c1a; --muted:#6a6963; --card:#ffffff; --line:#e2e0d8; --grid:#ecebe4;
+    --accent:#b4531f; --band:rgba(180,83,31,.16); --truth:#2f6f8f; --ok:#2e7d4f; --bad:#b3261e;
+    --s1:#b4531f; --s2:#2f6f8f; --s3:#8a8a80; --s4:#7a4fa0;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg:#141412; --fg:#ebeae4; --muted:#a19f97; --card:#1d1d1a; --line:#33322d; --grid:#272622;
+    --accent:#e8814a; --band:rgba(232,129,74,.20); --truth:#6fb3d6; --ok:#5cc08a; --bad:#ef6b62;
+    --s1:#e8814a; --s2:#6fb3d6; --s3:#9b9a92; --s4:#b68be0;
+  } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui, -apple-system, sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:20px 16px 56px; }
+  header h1 { margin:0; font-size:1.6rem; } header p { margin:2px 0 0; color:var(--muted); }
+  .tag { display:inline-block; font-size:.78rem; padding:2px 8px; border:1px solid var(--line); border-radius:99px; color:var(--muted); margin-top:8px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin:18px 0; }
+  h2 { font-size:1.1rem; margin:0 0 4px; } .sub { color:var(--muted); margin:0 0 12px; font-size:.92rem; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:end; margin-bottom:10px; }
+  label { display:flex; flex-direction:column; font-size:.82rem; color:var(--muted); gap:3px; }
+  input, select { font:inherit; color:var(--fg); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:6px 8px; width:96px; }
+  select { width:auto; } input[type=range] { width:100%; padding:0; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:8px; margin:10px 0; }
+  .stat { border:1px solid var(--line); border-radius:10px; padding:8px 10px; }
+  .stat b { display:block; font-size:1.25rem; font-variant-numeric:tabular-nums; } .stat span { color:var(--muted); font-size:.8rem; }
+  .reason { font-family:ui-monospace, Menlo, monospace; font-size:.88rem; padding:8px 10px; border-radius:8px; background:var(--bg); border:1px solid var(--line); }
+  .reason.act { border-color:var(--accent); }
+  svg { width:100%; height:auto; display:block; } svg text { fill:var(--muted); font-size:11px; }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:.82rem; color:var(--muted); margin-top:6px; }
+  .legend i { display:inline-block; width:14px; height:3px; vertical-align:middle; margin-right:5px; border-radius:2px; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; font-variant-numeric:tabular-nums; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); } th { color:var(--muted); font-weight:500; }
+  .caveat { color:var(--muted); font-size:.85rem; margin-top:10px; }
+  .error { border-color:var(--bad); color:var(--bad); }
+  footer { color:var(--muted); font-size:.82rem; text-align:center; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Engine Life</h1>
+    <p>When should a planner pull an engine, and what does each policy cost? Same Tappet engine as the phone app.</p>
+    <span class="tag" id="dataLabel">loading…</span>
+  </header>
+
+  <section id="loadError" class="error" hidden></section>
+
+  <section>
+    <h2>1. One engine, cycle by cycle</h2>
+    <p class="sub">Predicted remaining life with its 90% interval, against the engine's true remaining life.</p>
+    <div class="controls">
+      <label>Engine <select id="unit"></select></label>
+      <label>Parts lead (cycles) <input id="parts" type="number" min="0" step="1"></label>
+      <label>Crew lead (cycles) <input id="crew" type="number" min="0" step="1"></label>
+      <label>Safety buffer (cycles) <input id="buffer" type="number" min="0" step="1"></label>
+    </div>
+    <svg id="replayChart" viewBox="0 0 900 320" role="img" aria-label="Remaining life over cycles"></svg>
+    <div class="legend">
+      <span><i style="background:var(--band);height:10px"></i>90% interval</span>
+      <span><i style="background:var(--accent)"></i>point estimate</span>
+      <span><i style="background:var(--truth)"></i>true remaining life</span>
+      <span><i style="background:var(--muted)"></i>cycles needed (parts + crew + buffer)</span>
+    </div>
+    <label style="margin-top:12px">Cycle <input id="scrub" type="range" min="0" step="1"></label>
+    <div class="stats" id="replayStats"></div>
+    <div class="reason" id="reason"></div>
+    <p class="caveat" id="firstAct"></p>
+  </section>
+
+  <section>
+    <h2>2. The whole fleet, at each engine's last recorded cycle</h2>
+    <p class="sub">Is the 90% interval honest? Computed in your browser for all test engines.</p>
+    <div class="stats" id="fleetStats"></div>
+    <svg id="fleetChart" viewBox="0 0 900 300" role="img" aria-label="Interval against true remaining life for every engine"></svg>
+    <div class="legend">
+      <span><i style="background:var(--ok)"></i>truth inside interval</span>
+      <span><i style="background:var(--bad)"></i>truth outside</span>
+      <span><i style="background:var(--muted)"></i>perfect prediction</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. The trade-off: late alerts against wasted life</h2>
+    <p class="sub">Each line sweeps one policy's setting across 100 held-out run-to-failure engines (lead time <span id="leadCycles"></span> cycles).</p>
+    <svg id="policyChart" viewBox="0 0 900 320" role="img" aria-label="Late engines against mean wasted cycles per policy"></svg>
+    <div class="legend" id="policyLegend"></div>
+    <div class="controls" style="margin-top:12px"><label>Allow at most this many late engines <select id="lateLimit"></select></label></div>
+    <table><thead><tr><th>Policy</th><th>Least mean wasted life</th><th>Late</th><th>Setting</th></tr></thead><tbody id="policyTable"></tbody></table>
+    <p class="caveat">Every policy's setting was swept on the same engines, so each best point is optimistic for all policies alike. Late means the alert came with fewer cycles left than the lead time, or never came. Wasted life means cycles left beyond the lead time when the alert fired.</p>
+  </section>
+
+  <footer>Tappet · Kiroween 2026 · <a href="../../">home</a> · <a href="https://github.com/PROSTLE/tappet">source</a></footer>
+</main>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>

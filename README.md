@@ -16,11 +16,17 @@ readings → quantise → bit-exact features → score
 
 A new sensor setup means a new `config.json` and app folder, not new engine code. The `new-app` custom agent scaffolds one from a config.
 
+## Live
+
+- https://prostle.github.io/tappet/ (landing page)
+- Stethoscope: https://prostle.github.io/tappet/apps/stethoscope/ (phone; tap Start listening)
+- Engine Life: https://prostle.github.io/tappet/apps/engine-life/
+
 ## Run
 
 ```bash
 npm ci
-npm test            # parity with the Python oracle + property tests
+npm test            # 29 tests: parity with the Python oracle, property tests, app calculations
 npm run no-fakes    # blocks Math.random, hard-coded outputs, mock data, empty catches
 npm run oracle      # optional: re-run the Python oracle from raw NASA data (needs numpy, pandas, lightgbm)
 ```
