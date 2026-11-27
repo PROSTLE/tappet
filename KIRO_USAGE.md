@@ -7,7 +7,7 @@ Fill this in as you go; the write-up quotes these counts. Judges include Kiro's 
 | Specs (EARS requirements → design → tasks) | `.kiro/specs/*` | specs: 3 core + 2 apps (requirements written by hand; design + tasks by Kiro); tasks completed: _ |
 | Property-based tests (Kiro spec correctness, IDE) | `tests/properties.test.mjs` | properties: 8; failures caught: _ (list each below) |
 | Steering | `.kiro/steering/` | `numerics.md` (always), `apps.md` (fileMatch apps/**), `product.md` (manual) |
-| Hooks | `.kiro/hooks/` | parity-on-save runs: _; no-fakes blocks: _ |
+| Hooks | `.kiro/hooks/` | Kiro 1.5.49 needed trigger `PostFileSave` (docs also say `FileSave`, which does not load). 28 Nov: parity-on-save fired on saving `core/decide.mjs`, 29 passing. parity-on-save runs: 1+; failures caught: _; no-fakes blocks: _ |
 | Custom agent `new-app` | `.kiro/agents/new-app.json` | third app scaffolded live in: _ s |
 | Custom agent `reviewer` + kiro-cli in CI | `.github/workflows/ci.yml` | PR reviews posted: _; real bugs caught: _ |
 | MCP | _ | _ |
