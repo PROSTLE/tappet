@@ -15,3 +15,7 @@ python3 -I scripts/export_compact.py out
 node scripts/parity.mjs out
 node scripts/parity_e2e.mjs data/cmapss out
 node scripts/anti_fake.mjs data/cmapss out
+python3 -I scripts/policy_curve.py data/cmapss out
+python3 -I scripts/export_engine_life.py data/cmapss out/model.compact.json ../apps/engine-life/data/fd001_test.json
+cp out/policy_curve.json fixtures/policy_curve.json
+cp out/policy_curve.json ../apps/engine-life/data/policy_curve.json

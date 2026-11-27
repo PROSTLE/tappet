@@ -1,0 +1,30 @@
+name: pages
+# Publishes the static apps over HTTPS (needed for phone sensors and the iOS permission prompt).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble the site (same paths as the repo, so apps import ../../core/index.mjs)
+        run: |
+          mkdir -p _site/reference/fixtures
+          cp site/index.html _site/
+          cp -r apps tools _site/
+          [ -d core ] && cp -r core _site/ || echo "core/ not built yet"
+          cp reference/fixtures/model.compact.json reference/fixtures/metrics.json _site/reference/fixtures/
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+      - id: deploy
+        uses: actions/deploy-pages@v4

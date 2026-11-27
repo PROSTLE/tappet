@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tappet sensor probe</title>
+<style>
+  :root { --bg:#fafaf7; --fg:#1d1d1b; --muted:#6b6b66; --card:#fff; --line:#e3e2dc; --accent:#b4531f; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151513; --fg:#ecebe6; --muted:#a3a29b; --card:#1f1f1c; --line:#33322e; --accent:#e8814a; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:560px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:1.4rem; margin:0 0 4px; }
+  p { color:var(--muted); margin:0 0 16px; }
+  button { font:inherit; padding:12px 18px; border-radius:10px; border:0; background:var(--accent); color:#fff; width:100%; }
+  button:disabled { opacity:.5; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:16px 0; }
+  dl { display:grid; grid-template-columns:1fr auto; gap:6px 12px; margin:0; }
+  dt { color:var(--muted); } dd { margin:0; font-variant-numeric:tabular-nums; text-align:right; }
+  pre { white-space:pre-wrap; word-break:break-all; font-size:12px; margin:0; }
+  .err { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sensor probe</h1>
+  <p>Measures this phone's real motion-event rate and audio sample rate for Tappet's Stethoscope config. Put the phone flat on a table, tap Start, and wait 15 seconds.</p>
+  <button id="go">Start (15 s)</button>
+  <div class="card"><dl id="out"><dt>Status</dt><dd id="status">not started</dd></dl></div>
+  <div class="card"><pre id="json">Results appear here as JSON. Copy them into apps/stethoscope/config.json notes.</pre></div>
+  <button id="copy" disabled>Copy JSON</button>
+</main>
+<script type="module">
+const SECONDS = 15;
+const $ = (id) => document.getElementById(id);
+const row = (k, v) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; $('out').append(dt, dd); };
+const pct = (a, q) => { const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(q * s.length))]; };
+
+async function motionPermission() {
+  if (typeof DeviceMotionEvent === 'undefined') return 'unsupported';
+  if (typeof DeviceMotionEvent.requestPermission === 'function') return DeviceMotionEvent.requestPermission();
+  return 'granted';
+}
+
+async function probe() {
+  $('go').disabled = true;
+  const result = { userAgent: navigator.userAgent, secureContext: window.isSecureContext, seconds: SECONDS };
+  const errors = [];
+
+  let perm;
+  try { perm = await motionPermission(); } catch (e) { perm = 'error: ' + e.message; }
+  result.motionPermission = perm;
+
+  let stream = null, ctx = null;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    ctx = new AudioContext();
+    ctx.createMediaStreamSource(stream);
+    result.audio = { contextSampleRate: ctx.sampleRate, trackSettings: stream.getAudioTracks()[0].getSettings() };
+  } catch (e) { errors.push('microphone: ' + e.message); }
+
+  const t = [], reported = []; let withGravity = 0, withoutGravity = 0;
+  const onMotion = (e) => {
+    t.push(e.timeStamp);
+    if (Number.isFinite(e.interval)) reported.push(e.interval);
+    if (e.accelerationIncludingGravity && e.accelerationIncludingGravity.x !== null) withGravity++;
+    if (e.acceleration && e.acceleration.x !== null) withoutGravity++;
+  };
+  if (perm === 'granted') window.addEventListener('devicemotion', onMotion);
+  else errors.push('motion permission: ' + perm);
+
+  for (let s = SECONDS; s > 0; s--) { $('status').textContent = `listening… ${s} s`; await new Promise((r) => setTimeout(r, 1000)); }
+  window.removeEventListener('devicemotion', onMotion);
+  if (stream) stream.getTracks().forEach((tr) => tr.stop());
+  if (ctx) await ctx.close();
+
+  if (t.length >= 2) {
+    const gaps = t.slice(1).map((v, i) => v - t[i]);
+    const span = (t[t.length - 1] - t[0]) / 1000;
+    result.motion = {
+      events: t.length,
+      measuredHz: +((t.length - 1) / span).toFixed(2),
+      gapMsMedian: +pct(gaps, 0.5).toFixed(2), gapMsP95: +pct(gaps, 0.95).toFixed(2), gapMsMax: +Math.max(...gaps).toFixed(2),
+      reportedIntervalMs: reported.length ? +pct(reported, 0.5).toFixed(3) : null,
+      withGravityEvents: withGravity, withoutGravityEvents: withoutGravity,
+    };
+  } else if (perm === 'granted') errors.push(`motion: only ${t.length} events in ${SECONDS} s (no accelerometer, or the page lost focus)`);
+  result.errors = errors;
+
+  $('status').textContent = errors.length ? 'done, with errors' : 'done';
+  if (result.motion) { row('Motion rate (measured)', result.motion.measuredHz + ' Hz'); row('Gap median / p95', `${result.motion.gapMsMedian} / ${result.motion.gapMsP95} ms`); }
+  if (result.audio) row('Audio sample rate', result.audio.contextSampleRate + ' Hz');
+  errors.forEach((m) => { row('Error', m); $('out').lastChild.className = 'err'; });
+  $('json').textContent = JSON.stringify(result, null, 1);
+  $('copy').disabled = false;
+  $('go').disabled = false;
+}
+
+$('go').addEventListener('click', () => { $('out').replaceChildren(); row('Status', 'starting'); $('out').lastChild.id = 'status'; probe(); });
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('json').textContent); $('copy').textContent = 'Copied'; }
+  catch (e) { $('copy').textContent = 'Copy failed: select the text above'; }
+});
+</script>
+</body>
+</html>

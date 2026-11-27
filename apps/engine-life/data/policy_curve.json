@@ -1,0 +1,744 @@
+{
+ "lead_cycles": 20,
+ "units": 100,
+ "alpha": 0.1,
+ "note": "5-fold held-out run-to-failure units of NASA C-MAPSS FD001 (simulated). late = alert missing or fewer than lead_cycles left; wasted = cycles left beyond lead_cycles.",
+ "curve": {
+  "tappet_lower_bound": [
+   {
+    "margin": 0,
+    "late": 5,
+    "units": 100,
+    "mean_wasted": 11.5,
+    "median_wasted": 10.0
+   },
+   {
+    "margin": 2,
+    "late": 2,
+    "units": 100,
+    "mean_wasted": 13.9,
+    "median_wasted": 13.0
+   },
+   {
+    "margin": 4,
+    "late": 1,
+    "units": 100,
+    "mean_wasted": 16.9,
+    "median_wasted": 16.0
+   },
+   {
+    "margin": 6,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 19.1,
+    "median_wasted": 17.0
+   },
+   {
+    "margin": 8,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 21.8,
+    "median_wasted": 20.5
+   },
+   {
+    "margin": 10,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 25.3,
+    "median_wasted": 24.0
+   },
+   {
+    "margin": 12,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 28.6,
+    "median_wasted": 27.5
+   },
+   {
+    "margin": 14,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 33.0,
+    "median_wasted": 30.0
+   },
+   {
+    "margin": 16,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 36.3,
+    "median_wasted": 31.0
+   },
+   {
+    "margin": 18,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 39.2,
+    "median_wasted": 34.0
+   },
+   {
+    "margin": 20,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 44.3,
+    "median_wasted": 36.5
+   },
+   {
+    "margin": 22,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 47.8,
+    "median_wasted": 41.0
+   },
+   {
+    "margin": 24,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 51.0,
+    "median_wasted": 41.5
+   },
+   {
+    "margin": 26,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 55.3,
+    "median_wasted": 43.5
+   },
+   {
+    "margin": 28,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 60.2,
+    "median_wasted": 47.5
+   },
+   {
+    "margin": 30,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 69.2,
+    "median_wasted": 51.0
+   },
+   {
+    "margin": 32,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 74.5,
+    "median_wasted": 53.5
+   },
+   {
+    "margin": 34,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 79.5,
+    "median_wasted": 55.5
+   },
+   {
+    "margin": 36,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 85.9,
+    "median_wasted": 64.5
+   },
+   {
+    "margin": 38,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 91.4,
+    "median_wasted": 67.5
+   },
+   {
+    "margin": 40,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 94.2,
+    "median_wasted": 70.5
+   },
+   {
+    "margin": 42,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 98.3,
+    "median_wasted": 78.0
+   },
+   {
+    "margin": 44,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 104.2,
+    "median_wasted": 92.0
+   },
+   {
+    "margin": 46,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 107.5,
+    "median_wasted": 94.0
+   },
+   {
+    "margin": 48,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 110.5,
+    "median_wasted": 95.0
+   },
+   {
+    "margin": 50,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 114.3,
+    "median_wasted": 99.0
+   },
+   {
+    "margin": 52,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 118.7,
+    "median_wasted": 114.5
+   },
+   {
+    "margin": 54,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 124.2,
+    "median_wasted": 124.5
+   },
+   {
+    "margin": 56,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 127.4,
+    "median_wasted": 126.5
+   },
+   {
+    "margin": 58,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 131.1,
+    "median_wasted": 133.0
+   },
+   {
+    "margin": 60,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 135.2,
+    "median_wasted": 135.5
+   }
+  ],
+  "point_no_interval": [
+   {
+    "margin": 0,
+    "late": 50,
+    "units": 100,
+    "mean_wasted": 5.8,
+    "median_wasted": 4.0
+   },
+   {
+    "margin": 2,
+    "late": 33,
+    "units": 100,
+    "mean_wasted": 5.7,
+    "median_wasted": 4.0
+   },
+   {
+    "margin": 4,
+    "late": 24,
+    "units": 100,
+    "mean_wasted": 6.8,
+    "median_wasted": 5.0
+   },
+   {
+    "margin": 6,
+    "late": 19,
+    "units": 100,
+    "mean_wasted": 8.3,
+    "median_wasted": 7.0
+   },
+   {
+    "margin": 8,
+    "late": 11,
+    "units": 100,
+    "mean_wasted": 10.6,
+    "median_wasted": 9.0
+   },
+   {
+    "margin": 10,
+    "late": 6,
+    "units": 100,
+    "mean_wasted": 12.2,
+    "median_wasted": 11.0
+   },
+   {
+    "margin": 12,
+    "late": 2,
+    "units": 100,
+    "mean_wasted": 13.6,
+    "median_wasted": 12.0
+   },
+   {
+    "margin": 14,
+    "late": 1,
+    "units": 100,
+    "mean_wasted": 15.4,
+    "median_wasted": 15.0
+   },
+   {
+    "margin": 16,
+    "late": 1,
+    "units": 100,
+    "mean_wasted": 17.9,
+    "median_wasted": 17.0
+   },
+   {
+    "margin": 18,
+    "late": 1,
+    "units": 100,
+    "mean_wasted": 19.6,
+    "median_wasted": 20.0
+   },
+   {
+    "margin": 20,
+    "late": 1,
+    "units": 100,
+    "mean_wasted": 22.3,
+    "median_wasted": 21.0
+   },
+   {
+    "margin": 22,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 24.4,
+    "median_wasted": 23.0
+   },
+   {
+    "margin": 24,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 26.8,
+    "median_wasted": 25.0
+   },
+   {
+    "margin": 26,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 28.5,
+    "median_wasted": 25.0
+   },
+   {
+    "margin": 28,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 31.5,
+    "median_wasted": 30.0
+   },
+   {
+    "margin": 30,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 33.1,
+    "median_wasted": 32.0
+   },
+   {
+    "margin": 32,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 35.0,
+    "median_wasted": 34.0
+   },
+   {
+    "margin": 34,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 36.6,
+    "median_wasted": 35.0
+   },
+   {
+    "margin": 36,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 38.4,
+    "median_wasted": 35.5
+   },
+   {
+    "margin": 38,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 42.1,
+    "median_wasted": 39.0
+   },
+   {
+    "margin": 40,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 44.5,
+    "median_wasted": 40.0
+   },
+   {
+    "margin": 42,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 45.8,
+    "median_wasted": 40.5
+   },
+   {
+    "margin": 44,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 48.3,
+    "median_wasted": 42.0
+   },
+   {
+    "margin": 46,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 51.0,
+    "median_wasted": 44.0
+   },
+   {
+    "margin": 48,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 52.4,
+    "median_wasted": 45.5
+   },
+   {
+    "margin": 50,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 56.5,
+    "median_wasted": 48.5
+   },
+   {
+    "margin": 52,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 60.3,
+    "median_wasted": 51.0
+   },
+   {
+    "margin": 54,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 63.5,
+    "median_wasted": 52.0
+   },
+   {
+    "margin": 56,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 65.6,
+    "median_wasted": 55.0
+   },
+   {
+    "margin": 58,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 67.2,
+    "median_wasted": 56.0
+   },
+   {
+    "margin": 60,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 71.1,
+    "median_wasted": 58.5
+   }
+  ],
+  "fixed_interval": [
+   {
+    "shift": -40,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 113.1,
+    "median_wasted": 106.0
+   },
+   {
+    "shift": -35,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 108.1,
+    "median_wasted": 101.0
+   },
+   {
+    "shift": -30,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 103.1,
+    "median_wasted": 96.0
+   },
+   {
+    "shift": -25,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 98.1,
+    "median_wasted": 91.0
+   },
+   {
+    "shift": -20,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 93.1,
+    "median_wasted": 86.0
+   },
+   {
+    "shift": -15,
+    "late": 1,
+    "units": 100,
+    "mean_wasted": 89.0,
+    "median_wasted": 81.0
+   },
+   {
+    "shift": -10,
+    "late": 1,
+    "units": 100,
+    "mean_wasted": 84.0,
+    "median_wasted": 76.0
+   },
+   {
+    "shift": -5,
+    "late": 1,
+    "units": 100,
+    "mean_wasted": 79.0,
+    "median_wasted": 71.0
+   },
+   {
+    "shift": 0,
+    "late": 1,
+    "units": 100,
+    "mean_wasted": 74.0,
+    "median_wasted": 66.0
+   },
+   {
+    "shift": 5,
+    "late": 3,
+    "units": 100,
+    "mean_wasted": 70.5,
+    "median_wasted": 61.0
+   },
+   {
+    "shift": 10,
+    "late": 6,
+    "units": 100,
+    "mean_wasted": 67.7,
+    "median_wasted": 57.0
+   },
+   {
+    "shift": 15,
+    "late": 6,
+    "units": 100,
+    "mean_wasted": 62.7,
+    "median_wasted": 52.0
+   },
+   {
+    "shift": 20,
+    "late": 8,
+    "units": 100,
+    "mean_wasted": 59.0,
+    "median_wasted": 47.5
+   },
+   {
+    "shift": 25,
+    "late": 11,
+    "units": 100,
+    "mean_wasted": 55.9,
+    "median_wasted": 45.0
+   },
+   {
+    "shift": 30,
+    "late": 17,
+    "units": 100,
+    "mean_wasted": 54.8,
+    "median_wasted": 42.0
+   },
+   {
+    "shift": 35,
+    "late": 21,
+    "units": 100,
+    "mean_wasted": 52.5,
+    "median_wasted": 38.0
+   },
+   {
+    "shift": 40,
+    "late": 25,
+    "units": 100,
+    "mean_wasted": 50.2,
+    "median_wasted": 34.0
+   },
+   {
+    "shift": 45,
+    "late": 31,
+    "units": 100,
+    "mean_wasted": 49.3,
+    "median_wasted": 35.0
+   },
+   {
+    "shift": 50,
+    "late": 34,
+    "units": 100,
+    "mean_wasted": 46.5,
+    "median_wasted": 31.5
+   },
+   {
+    "shift": 55,
+    "late": 40,
+    "units": 100,
+    "mean_wasted": 46.0,
+    "median_wasted": 31.5
+   },
+   {
+    "shift": 60,
+    "late": 42,
+    "units": 100,
+    "mean_wasted": 42.6,
+    "median_wasted": 27.5
+   }
+  ],
+  "one_sensor_threshold": [
+   {
+    "percentile": 0,
+    "late": 0,
+    "units": 100,
+    "mean_wasted": 52.5,
+    "median_wasted": 33.5
+   },
+   {
+    "percentile": 5,
+    "late": 4,
+    "units": 100,
+    "mean_wasted": 35.4,
+    "median_wasted": 26.0
+   },
+   {
+    "percentile": 10,
+    "late": 5,
+    "units": 100,
+    "mean_wasted": 26.1,
+    "median_wasted": 17.0
+   },
+   {
+    "percentile": 15,
+    "late": 10,
+    "units": 100,
+    "mean_wasted": 24.3,
+    "median_wasted": 15.5
+   },
+   {
+    "percentile": 20,
+    "late": 21,
+    "units": 100,
+    "mean_wasted": 19.6,
+    "median_wasted": 14.0
+   },
+   {
+    "percentile": 25,
+    "late": 23,
+    "units": 100,
+    "mean_wasted": 18.0,
+    "median_wasted": 12.0
+   },
+   {
+    "percentile": 30,
+    "late": 25,
+    "units": 100,
+    "mean_wasted": 16.6,
+    "median_wasted": 12.0
+   },
+   {
+    "percentile": 35,
+    "late": 34,
+    "units": 100,
+    "mean_wasted": 16.0,
+    "median_wasted": 10.5
+   },
+   {
+    "percentile": 40,
+    "late": 41,
+    "units": 100,
+    "mean_wasted": 15.4,
+    "median_wasted": 12.0
+   },
+   {
+    "percentile": 45,
+    "late": 44,
+    "units": 100,
+    "mean_wasted": 14.8,
+    "median_wasted": 12.5
+   },
+   {
+    "percentile": 50,
+    "late": 48,
+    "units": 100,
+    "mean_wasted": 14.0,
+    "median_wasted": 11.5
+   },
+   {
+    "percentile": 55,
+    "late": 55,
+    "units": 100,
+    "mean_wasted": 13.3,
+    "median_wasted": 12.0
+   },
+   {
+    "percentile": 60,
+    "late": 62,
+    "units": 100,
+    "mean_wasted": 12.5,
+    "median_wasted": 11.5
+   },
+   {
+    "percentile": 65,
+    "late": 66,
+    "units": 100,
+    "mean_wasted": 12.2,
+    "median_wasted": 11.5
+   },
+   {
+    "percentile": 70,
+    "late": 70,
+    "units": 100,
+    "mean_wasted": 11.6,
+    "median_wasted": 10.5
+   },
+   {
+    "percentile": 75,
+    "late": 76,
+    "units": 100,
+    "mean_wasted": 10.6,
+    "median_wasted": 10.0
+   },
+   {
+    "percentile": 80,
+    "late": 80,
+    "units": 100,
+    "mean_wasted": 11.2,
+    "median_wasted": 10.5
+   },
+   {
+    "percentile": 85,
+    "late": 84,
+    "units": 100,
+    "mean_wasted": 10.3,
+    "median_wasted": 9.0
+   },
+   {
+    "percentile": 90,
+    "late": 86,
+    "units": 100,
+    "mean_wasted": 7.8,
+    "median_wasted": 7.5
+   },
+   {
+    "percentile": 95,
+    "late": 90,
+    "units": 100,
+    "mean_wasted": 6.4,
+    "median_wasted": 5.5
+   },
+   {
+    "percentile": 100,
+    "late": 97,
+    "units": 100,
+    "mean_wasted": 4.3,
+    "median_wasted": 3.0
+   }
+  ]
+ }
+}

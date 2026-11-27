@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tappet</title>
+<style>
+  :root { --bg:#fafaf7; --fg:#1d1d1b; --muted:#6b6b66; --card:#fff; --line:#e3e2dc; --accent:#b4531f; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151513; --fg:#ecebe6; --muted:#a3a29b; --card:#1f1f1c; --line:#33322e; --accent:#e8814a; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui, sans-serif; }
+  main { max-width:620px; margin:0 auto; padding:32px 16px 48px; }
+  h1 { margin:0; font-size:1.8rem; } .tag { color:var(--muted); margin:4px 0 24px; }
+  a.card { display:block; text-decoration:none; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin:12px 0; }
+  a.card:hover { border-color:var(--accent); }
+  a.card b { color:var(--accent); } a.card span { display:block; color:var(--muted); font-size:.95rem; }
+  footer { color:var(--muted); font-size:.85rem; margin-top:28px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tappet</h1>
+  <p class="tag">The machine knocks before it dies. One dependency-free engine, two apps.</p>
+  <a class="card" href="apps/stethoscope/"><b>Stethoscope</b><span>Phone on a running machine: learns its normal, then says "same" or "changed" at a stated false-alarm rate.</span></a>
+  <a class="card" href="apps/engine-life/"><b>Engine Life</b><span>NASA C-MAPSS turbofan engines (simulated benchmark): remaining life with a 90% interval, and what each maintenance policy costs.</span></a>
+  <a class="card" href="tools/sensor-probe/"><b>Sensor probe</b><span>Measures your phone's real motion-event rate and audio sample rate.</span></a>
+  <footer>Built with Kiro for Kiroween 2026 (Skeleton Crew). <a href="https://github.com/PROSTLE/tappet">Source</a>, MIT licence.</footer>
+</main>
+</body>
+</html>

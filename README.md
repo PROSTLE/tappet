@@ -33,6 +33,8 @@ npm run oracle      # optional: re-run the Python oracle from raw NASA data (nee
 | 90% CQR interval coverage / mean width | 0.890 / 47.4 cycles |
 | Policy at 20-cycle lead time, 100 held-out engines: late / mean wasted life | lower bound 5 / 11.5 · point 50 / 5.8 · fixed 1 / 74.0 · one-sensor threshold 0 / 52.5 |
 
+Full curve (`reference/fixtures/policy_curve.json`, each policy's setting swept on the same 100 engines, so every best point is optimistic alike): **at 0 late engines**, the lower bound wastes **19.1** cycles (margin 6), the point estimate 24.4, the one-sensor threshold 52.5, the fixed interval 93.1.
+
 The policy result is a **trade-off**, not a win: the lower-bound policy wastes far less life than a fixed interval or a one-sensor threshold, but it is late more often than the threshold. The Engine Life app shows the whole curve.
 
 ## Kiro
