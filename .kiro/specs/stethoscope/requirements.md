@@ -30,7 +30,7 @@ What this means for the design:
 1. WHEN the user taps "Start listening" THE SYSTEM SHALL request motion permission with `DeviceMotionEvent.requestPermission()` where it exists, and microphone permission with `getUserMedia({ audio: true })`.
 2. IF a permission is denied THE SYSTEM SHALL say which one, and SHALL offer accelerometer-only or microphone-only mode instead of failing silently.
 3. WHILE listening THE SYSTEM SHALL show the **measured** motion event rate (events per second over the last 5 s) and the audio sample rate, not assumed values.
-4. IF the measured motion rate is below `config.json.minMotionHz` THE SYSTEM SHALL warn that only low-frequency changes are visible.
+4. IF the measured motion rate is below `config.json` `motion.minHz` THE SYSTEM SHALL warn that only low-frequency changes are visible.
 5. THE SYSTEM SHALL create the `AudioContext` with the microphone track's `sampleRate`, read back `ctx.sampleRate`, and derive every band edge from that value, never from a constant.
 6. THE SYSTEM SHALL measure the motion rate from event timestamps and SHALL NOT use `DeviceMotionEvent.interval` (iOS reports it in seconds).
 

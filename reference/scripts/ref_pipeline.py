@@ -152,7 +152,8 @@ json.dump(model, open(f"{OUT}/model.json", "w"))
 X = Fte[FEATS].to_numpy()
 json.dump({"X": X.tolist(), "mean": m_mean.predict(Fte[FEATS]).tolist(), "q_lo": m_lo.predict(Fte[FEATS]).tolist(),
            "q_hi": m_hi.predict(Fte[FEATS]).tolist()}, open(f"{OUT}/parity.json", "w"))
-json.dump({"rmse": rmse, "phm08": score, "q_abs": q_abs, "q_cqr": q_cqr, "policy": table}, open(f"{OUT}/metrics.json", "w"), indent=1)
+cov_cqr, width_cqr, _ = cov(plo - q_cqr, phi + q_cqr)
+json.dump({"rmse": rmse, "phm08": score, "q_abs": q_abs, "q_cqr": q_cqr, "coverage_cqr": cov_cqr, "width_cqr": width_cqr, "policy": table}, open(f"{OUT}/metrics.json", "w"), indent=1)
 print("C. exported model.json and parity.json rows:", len(X))
 
 # ---------- D. CUSUM test vector ----------

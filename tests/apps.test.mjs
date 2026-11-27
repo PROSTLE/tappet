@@ -17,6 +17,8 @@ test('engine-life: fleet RMSE computed in the app equals the oracle RMSE', () =>
   assert.equal(fl.n, 100);
   assert.ok(Math.abs(fl.rmse - metrics.rmse) < 1e-9, `app ${fl.rmse} vs oracle ${metrics.rmse}`);
   assert.ok(fl.coverage >= 0.85 && fl.coverage <= 0.95, `coverage ${fl.coverage} far from the nominal 0.90`);
+  assert.ok(Math.abs(fl.coverage - metrics.coverage_cqr) < 1e-9, `app coverage ${fl.coverage} vs oracle ${metrics.coverage_cqr}`);
+  assert.ok(Math.abs(fl.meanWidth - metrics.width_cqr) < 1e-6, `app width ${fl.meanWidth} vs oracle ${metrics.width_cqr}`);
 });
 
 test('engine-life: the data file and model agree on sensors', () => {

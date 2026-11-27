@@ -3,6 +3,8 @@
  "phm08": 524.7161765304937,
  "q_abs": 28.33908649021855,
  "q_cqr": 3.6447214076275856,
+ "coverage_cqr": 0.89,
+ "width_cqr": 47.40551402122376,
  "policy": {
   "tappet_lower_bound": {
    "late": 5,

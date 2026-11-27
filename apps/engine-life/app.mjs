@@ -75,11 +75,13 @@ function showStep(r, i) {
   drawReplay(r, i);
 }
 
-function drawFleet(fl, cap, oracleRmse) {
-  $('fleetStats').innerHTML = stat(`engines with truth inside the 90% interval (${fl.rows.filter((r) => r.inside).length} of ${fl.n})`, fl.coverage.toFixed(3)) +
-    stat('mean interval width (cycles)', f1(fl.meanWidth)) +
-    stat('RMSE of the point estimate (cycles)', fl.rmse.toFixed(2)) +
-    stat('oracle RMSE, Python reference', oracleRmse.toFixed(2));
+function drawFleet(fl, cap, oracle) {
+  for (const k of ['coverage_cqr', 'width_cqr', 'rmse']) {
+    if (typeof oracle[k] !== 'number' || !Number.isFinite(oracle[k])) throw new Error(`oracle metrics missing ${k}`);
+  }
+  $('fleetStats').innerHTML = stat(`engines with truth inside the 90% interval (${fl.rows.filter((r) => r.inside).length} of ${fl.n}); Python reference ${oracle.coverage_cqr.toFixed(3)}`, fl.coverage.toFixed(3)) +
+    stat(`mean interval width (cycles); Python reference ${f1(oracle.width_cqr)}`, f1(fl.meanWidth)) +
+    stat(`RMSE of the point estimate (cycles); Python reference ${oracle.rmse.toFixed(2)}`, fl.rmse.toFixed(2));
   const svg = $('fleetChart');
   const yMax = Math.ceil(Math.max(...fl.rows.map((r) => r.upper)) / 25) * 25;
   const { x, y } = frame(svg, { W: 900, H: 300, xMax: cap, yMax, xLabel: `true remaining life (capped at ${cap})`, yLabel: 'predicted' });
@@ -149,7 +151,7 @@ async function main() {
   $('scrub').addEventListener('input', () => showStep(current, Number($('scrub').value)));
   rerun();
 
-  drawFleet(fleetAtLast(model, engines), model.cap, metrics.rmse);
+  drawFleet(fleetAtLast(model, engines), model.cap, metrics);
 
   const css = getComputedStyle(document.documentElement);
   const colors = ['--s1', '--s2', '--s3', '--s4'].map((v) => css.getPropertyValue(v).trim());
