@@ -71,3 +71,50 @@ test('decide: every number in the reason string is an input, need or the rounded
     for (const n of r.reason.match(/-?\d+(\.\d+)?/g)) assert.ok(allowed.has(n), `unexpected number ${n} in "${r.reason}"`);
   }));
 });
+
+// Feature: core-decide, Property 4: reason prefix matches act
+// Validates: Requirements 2.1, 2.3, 2.4
+test('decide: reason prefix is "inspect: " when act is true and "wait: " when act is false', () => {
+  const nonNegDouble = fc.double({ min: 0, max: 500, noNaN: true, noDefaultInfinity: true });
+  fc.assert(fc.property(nonNegDouble, nonNegDouble, nonNegDouble, nonNegDouble, (rulLower, leadTimePartsCycles, leadTimeCrewCycles, safetyBufferCycles) => {
+    const r = core.decide({ rulLower, leadTimePartsCycles, leadTimeCrewCycles, safetyBufferCycles });
+    if (r.act) {
+      assert.ok(r.reason.startsWith('inspect: '), `expected "inspect: " prefix, got: "${r.reason}"`);
+    } else {
+      assert.ok(r.reason.startsWith('wait: '), `expected "wait: " prefix, got: "${r.reason}"`);
+    }
+  }));
+});
+
+// Feature: core-decide, Property 3 (fmt): integer/decimal formatting in reason
+// Validates: Requirements 2.5
+test('decide fmt: all-integer inputs produce no decimal points in reason', () => {
+  fc.assert(fc.property(
+    fc.nat({ max: 300 }),
+    fc.nat({ max: 50 }),
+    fc.nat({ max: 50 }),
+    fc.nat({ max: 50 }),
+    (lo, a, b, c) => {
+      const { reason } = core.decide({ rulLower: lo, leadTimePartsCycles: a, leadTimeCrewCycles: b, safetyBufferCycles: c });
+      for (const tok of reason.match(/\d+(\.\d+)?/g)) {
+        assert.match(tok, /^\d+$/, `expected integer token but got "${tok}" in "${reason}"`);
+      }
+    }
+  ));
+});
+
+test('decide fmt: non-integer rulLower appears in reason formatted to one decimal place', () => {
+  fc.assert(fc.property(
+    fc.nat({ max: 299 }),
+    fc.nat({ max: 50 }),
+    fc.nat({ max: 50 }),
+    fc.nat({ max: 50 }),
+    (x, a, b, c) => {
+      const lo = x + 0.5;
+      const { reason } = core.decide({ rulLower: lo, leadTimePartsCycles: a, leadTimeCrewCycles: b, safetyBufferCycles: c });
+      const expected = lo.toFixed(1);
+      assert.ok(reason.includes(expected), `expected "${expected}" in "${reason}"`);
+      assert.ok(expected.endsWith('.5'), `formatted rulLower "${expected}" should end with ".5"`);
+    }
+  ));
+});

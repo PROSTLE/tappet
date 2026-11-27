@@ -26,7 +26,7 @@ A new sensor setup means a new `config.json` and app folder, not new engine code
 
 ```bash
 npm ci
-npm test            # 29 tests: parity with the Python oracle, property tests, app calculations
+npm test            # 32 tests: parity with the Python oracle, property tests, app calculations
 npm run no-fakes    # blocks Math.random, hard-coded outputs, mock data, empty catches
 npm run oracle      # optional: re-run the Python oracle from raw NASA data (needs numpy, pandas, lightgbm)
 ```

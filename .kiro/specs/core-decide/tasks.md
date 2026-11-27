@@ -18,7 +18,7 @@ every design section. Tasks 4–5 run the automated checks.
 
 ## Tasks
 
-- [ ] 1. Add property-based test for reason-string prefix (Property 4)
+- [x] 1. Add property-based test for reason-string prefix (Property 4)
   - In `tests/signal.test.mjs`, add a `fast-check` property that, for any finite non-negative
     `rulLower`, `leadTimePartsCycles`, `leadTimeCrewCycles`, and `safetyBufferCycles`, asserts:
     - when `act` is `true`, `reason` starts with `"inspect: "`
@@ -28,11 +28,11 @@ every design section. Tasks 4–5 run the automated checks.
   - Tag the test: `Feature: core-decide, Property 4: reason prefix matches act`
   - _Requirements: 2.3, 2.4, 3.3_
 
-  - [ ]* 1.1 Write the property test for the reason-string prefix
+  - [x] 1.1 Write the property test for the reason-string prefix
     - **Property 4: Reason prefix matches act**
     - **Validates: Requirements 2.1, 2.3, 2.4**
 
-- [ ] 2. Add property-based test for `fmt` integer / 1-decimal formatting (Property 3 / R2.5)
+- [x] 2. Add property-based test for `fmt` integer / 1-decimal formatting (Property 3 / R2.5)
   - In `tests/signal.test.mjs`, add a `fast-check` property that, for any valid inputs where
     `rulLower` is an integer and all lead-time fields are integers, every number token in `reason`
     contains no decimal point; and for any valid inputs where `rulLower` is a non-integer float,
@@ -45,14 +45,14 @@ every design section. Tasks 4–5 run the automated checks.
   - Tag the test: `Feature: core-decide, Property 3 (fmt): integer/decimal formatting in reason`
   - _Requirements: 2.5_
 
-  - [ ]* 2.1 Write the property test for integer/decimal formatting
+  - [x] 2.1 Write the property test for integer/decimal formatting
     - **Property 3 (fmt): integer/decimal formatting in reason**
     - **Validates: Requirements 2.5**
 
-- [ ] 3. Checkpoint — run tests after adding new coverage
+- [x] 3. Checkpoint — run tests after adding new coverage
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 4. Verify implementation against design
+- [x] 4. Verify implementation against design
   - Read `core/decide.mjs` and compare it line by line against each section of the design
     document:
     - **Architecture** — confirm `fmt` is private and `decide` is the only export.
@@ -72,17 +72,17 @@ every design section. Tasks 4–5 run the automated checks.
     task; do **not** silently fix the implementation within this task.
   - _Requirements: 1.1, 1.2, 1.4, 2.1, 2.2, 2.3, 2.4, 2.5_
 
-- [ ] 5. Run full test suite (`npm test`)
+- [x] 5. Run full test suite (`npm test`)
   - Execute `npm test` (runs `node --test tests/*.test.mjs`).
   - All tests must pass with zero failures.
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3_
 
-- [ ] 6. Run no-fakes check (`npm run no-fakes`)
+- [x] 6. Run no-fakes check (`npm run no-fakes`)
   - Execute `npm run no-fakes` (runs `scripts/no_fakes.mjs core apps`).
   - The check must exit with code 0.
   - _Requirements: 2.2, 3.3_ (no numeric literals fabricated in output fields)
 
-- [ ] 7. Final checkpoint — confirm all checks pass
+- [x] 7. Final checkpoint — confirm all checks pass
   - Ensure all tests pass and `no-fakes` exits clean, ask the user if questions arise.
 
 ---

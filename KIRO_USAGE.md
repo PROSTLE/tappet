@@ -4,8 +4,8 @@ Fill this in as you go; the write-up quotes these counts. Judges include Kiro's 
 
 | Feature | Where | Count / evidence |
 |---|---|---|
-| Specs (EARS requirements → design → tasks) | `.kiro/specs/*` | specs: 3 core + 2 apps (requirements written by hand; design + tasks by Kiro); tasks completed: _ |
-| Property-based tests (Kiro spec correctness, IDE) | `tests/properties.test.mjs` | properties: 8; failures caught: _ (list each below) |
+| Specs (EARS requirements → design → tasks) | `.kiro/specs/*` | specs: 3 core + 2 apps (requirements drafted with Claude Code; design + tasks by Kiro). **core-decide, 28 Nov:** Kiro's spec agent restructured the requirements (glossary, new Requirement 2 on the reason string), wrote design.md + tasks.md and found 2 untested criteria (R2.3/2.4 reason prefix, R2.5 number formatting); 4.57 credits, 7 min 31 s. "Run all tasks": 9 of 9 done, Kiro wrote 3 property tests in `tests/signal.test.mjs` (29 → 32 tests), design audit found no gaps, no-fakes clean; 3.62 credits, 8 min 52 s. Other 4 specs: _ |
+| Property-based tests (Kiro spec correctness, IDE) | `tests/properties.test.mjs`, `tests/signal.test.mjs` | properties: 8 drafted with Claude Code + 3 written by Kiro (core-decide tasks 1.1, 2.1); failures caught: _ (list each below) |
 | Steering | `.kiro/steering/` | `numerics.md` (always), `apps.md` (fileMatch apps/**), `product.md` (manual) |
 | Hooks | `.kiro/hooks/` | 4 hooks: `parity-on-save`, `no-fakes-on-save`, `spec-sync` (PostFileSave, agent prompt) and `tests-on-stop` (Stop, command). **28 Nov, 02:50, real catch:** asked Kiro's agent to change `rulLower <= need` to `<` in `core/decide.mjs`; on save `parity-on-save` made it run `npm test`, it quoted the failing test `decide: boundary is inclusive and matches the oracle vectors` (`false !== true`), reverted to `<=`, re-ran: 29 pass. `tests-on-stop` then ran. 0.31 credits, 1 min 35 s. Failures caught: 1; no-fakes blocks: 0 |
 | Custom agent `new-app` | `.kiro/agents/new-app.json` | third app scaffolded live in: _ s |
@@ -14,7 +14,7 @@ Fill this in as you go; the write-up quotes these counts. Judges include Kiro's 
 
 ## Written outside Kiro (for honesty in the write-up)
 - Requirements files in `.kiro/specs/*/requirements.md`, the steering files, the hooks and the agent configs were drafted with Claude Code on 27 Nov.
-- `core/` and both apps (`apps/engine-life`, `apps/stethoscope`) were written with Claude Code on 28 Nov and pass the 29 tests. **Do not claim Kiro wrote them.**
+- `core/` and both apps (`apps/engine-life`, `apps/stethoscope`) were written with Claude Code on 28 Nov and passed the 29 tests that existed then. **Do not claim Kiro wrote them.** The 3 property tests at the end of `tests/signal.test.mjs` were written by Kiro.
 - What Kiro does (fill in only what really happens): run the specs to produce `design.md` + `tasks.md` and check each task against the code; the save hooks (parity, no-fakes) on every edit; the `reviewer` agent on each change; the `new-app` agent scaffolding a third app (laptop-fan monitor) live in the video; any bug a Kiro property test or hook catches.
 - Oracle-side scripts, the sensor probe, the landing page and the Pages workflow: see `DISCLOSURE.md`.
 

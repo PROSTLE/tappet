@@ -1,0 +1,143 @@
+{
+  "pbtResults": {
+    "1.1 Write the property test for the reason-string prefix": {
+      "status": "passed",
+      "lastRunTimestamp": 1795815269954
+    }
+  },
+  "executionHistory": {
+    "1.1 Write the property test for the reason-string prefix": [
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815206561
+      },
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815211228
+      },
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815330693
+      }
+    ],
+    "2.1 Write the property test for integer/decimal formatting": [
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815206699
+      },
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815214207
+      },
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815331018
+      }
+    ],
+    "3. Checkpoint — run tests after adding new coverage": [
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815206828
+      },
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815334950
+      },
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815426345
+      }
+    ],
+    "4. Verify implementation against design": [
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815206948
+      },
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815439385
+      },
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815508354
+      }
+    ],
+    "5. Run full test suite (`npm test`)": [
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815207131
+      },
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815514098
+      },
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815624267
+      }
+    ],
+    "6. Run no-fakes check (`npm run no-fakes`)": [
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815207238
+      },
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815522220
+      },
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815624617
+      }
+    ],
+    "7. Final checkpoint — confirm all checks pass": [
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815207380
+      },
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815632902
+      },
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815720044
+      }
+    ],
+    "1. Add property-based test for reason-string prefix (Property 4)": [
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815330852
+      }
+    ],
+    "2. Add property-based test for `fmt` integer / 1-decimal formatting (Property 3 / R2.5)": [
+      {
+        "executionId": "c208b20c-628f-4953-8eec-203e2e06b797",
+        "chatSessionId": "sess_5ae5cf0e-ea54-4ed0-8e79-27cd0e6b0c6b",
+        "timestamp": 1795815331147
+      }
+    ]
+  }
+}
