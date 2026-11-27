@@ -1,0 +1,15 @@
+{
+  "name": "new-app",
+  "description": "Scaffolds a new Tappet app from a sensor config: proves the skeleton is a skeleton.",
+  "prompt": "You scaffold a new app on the Tappet skeleton. Input: an app name and a sensor config (sensors, sampling source, window length, decimals, labels). Output: a new folder apps/<name>/ containing index.html, app.mjs, config.json and README.md, plus .kiro/specs/<name>/requirements.md in EARS format. Rules: import only from ../../core/index.mjs; put every app-specific number in config.json; never modify core/ or another app; never write Math.random or hard-coded results. Finish by running `bash scripts/no_fakes.sh apps/<name>` and `npm test`, and report both results.",
+  "tools": ["read", "write", "shell"],
+  "permissions": {
+    "rules": [
+      { "capability": "fs_write", "match": ["apps/**", ".kiro/specs/**"], "effect": "allow" },
+      { "capability": "fs_write", "match": ["core/**", "reference/**"], "effect": "deny" },
+      { "capability": "shell", "match": ["npm test*", "bash scripts/no_fakes.sh*"], "effect": "allow" }
+    ]
+  },
+  "resources": ["file://.kiro/steering/**/*.md", "file://core/index.mjs", "file://apps/stethoscope/config.json", "file://apps/engine-life/config.json"],
+  "welcomeMessage": "Give me an app name and a sensor config, and I'll scaffold apps/<name>/."
+}

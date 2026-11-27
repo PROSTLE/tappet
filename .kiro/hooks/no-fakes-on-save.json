@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "no-fakes-on-save",
+      "description": "Blocks Math.random, literals assigned to model outputs, mock/fake data and empty catches in core/ and apps/.",
+      "trigger": "FileSave",
+      "matcher": "(core|apps).*[.](mjs|js|html)$",
+      "action": { "type": "command", "command": "bash scripts/no_fakes.sh core && bash scripts/no_fakes.sh apps" },
+      "timeout": 30
+    }
+  ]
+}

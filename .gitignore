@@ -1,0 +1,6 @@
+node_modules/
+# raw NASA data and full oracle output are reproducible with `npm run oracle`; never commit them
+reference/data/
+reference/out/
+.env
+*.log

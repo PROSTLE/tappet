@@ -1,0 +1,41 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Parity with the Python oracle + property tests
+        run: npm test
+      - name: No fakes in core/ or apps/
+        run: npm run no-fakes
+
+  kiro-review:
+    # Headless kiro-cli needs KIRO_API_KEY (Pro / Pro+ / Pro Max / Power plans only).
+    # Without the secret this job skips itself instead of failing.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, pull-requests: write }
+    env:
+      KIRO_API_KEY: ${{ secrets.KIRO_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Install Kiro CLI
+        if: env.KIRO_API_KEY != ''
+        run: curl -fsSL https://cli.kiro.dev/install | bash
+      - name: Review with the reviewer agent
+        if: env.KIRO_API_KEY != ''
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          kiro-cli chat --v3 --no-interactive --agent reviewer --trust-tools=read_file,grep_search \
+            "Review this pull request against the steering and specs." > review.md
+      - name: Post findings on the PR
+        if: env.KIRO_API_KEY != ''
+        run: gh pr comment ${{ github.event.pull_request.number }} --body-file review.md

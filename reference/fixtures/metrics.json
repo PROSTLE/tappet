@@ -1,0 +1,32 @@
+{
+ "rmse": 15.517494037046097,
+ "phm08": 524.7161765304937,
+ "q_abs": 28.33908649021855,
+ "q_cqr": 3.6447214076275856,
+ "policy": {
+  "tappet_lower_bound": {
+   "late": 5,
+   "units": 100,
+   "mean_wasted": 11.5,
+   "median_wasted": 10.0
+  },
+  "point_no_interval": {
+   "late": 50,
+   "units": 100,
+   "mean_wasted": 5.8,
+   "median_wasted": 4.0
+  },
+  "fixed_interval": {
+   "late": 1,
+   "units": 100,
+   "mean_wasted": 74.0,
+   "median_wasted": 66.0
+  },
+  "one_sensor_threshold": {
+   "late": 0,
+   "units": 100,
+   "mean_wasted": 52.5,
+   "median_wasted": 33.5
+  }
+ }
+}
