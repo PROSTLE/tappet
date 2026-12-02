@@ -15,6 +15,7 @@
     "fixtures": "node reference/scripts/make_fixtures.mjs reference/data/cmapss reference/out reference/fixtures"
   },
   "devDependencies": {
-    "fast-check": "^3.23.2"
+    "fast-check": "^3.23.2",
+    "puppeteer-core": "^23.11.1"
   }
 }

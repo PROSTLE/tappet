@@ -1,0 +1,82 @@
+{
+ "machine": "MIMII fan id_00 (recording)",
+ "spot": "recording, microphone channel 0",
+ "sampleRate": 16000,
+ "learnSeconds": 180,
+ "credit": "Real recordings from the MIMII dataset (Purohit et al., 2019, Hitachi), industrial fan id_00 with real factory noise at +6 dB, channel 0 of 8. CC BY-SA 4.0. Audio is unchanged apart from keeping one channel and joining 10 s clips into one track.",
+ "licence": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), https://zenodo.org/records/3384388",
+ "tracks": [
+  {
+   "id": "learn",
+   "label": "Normal fan: clips 1–18, 3 min (used by Learn)",
+   "file": "fan-id00-learn.wav",
+   "seconds": 180,
+   "source": [
+    "6_dB_fan/fan/id_00/normal/00000000.wav",
+    "6_dB_fan/fan/id_00/normal/00000001.wav",
+    "6_dB_fan/fan/id_00/normal/00000002.wav",
+    "6_dB_fan/fan/id_00/normal/00000003.wav",
+    "6_dB_fan/fan/id_00/normal/00000004.wav",
+    "6_dB_fan/fan/id_00/normal/00000005.wav",
+    "6_dB_fan/fan/id_00/normal/00000006.wav",
+    "6_dB_fan/fan/id_00/normal/00000007.wav",
+    "6_dB_fan/fan/id_00/normal/00000008.wav",
+    "6_dB_fan/fan/id_00/normal/00000009.wav",
+    "6_dB_fan/fan/id_00/normal/00000010.wav",
+    "6_dB_fan/fan/id_00/normal/00000011.wav",
+    "6_dB_fan/fan/id_00/normal/00000012.wav",
+    "6_dB_fan/fan/id_00/normal/00000013.wav",
+    "6_dB_fan/fan/id_00/normal/00000014.wav",
+    "6_dB_fan/fan/id_00/normal/00000015.wav",
+    "6_dB_fan/fan/id_00/normal/00000016.wav",
+    "6_dB_fan/fan/id_00/normal/00000017.wav"
+   ],
+   "sha256": "92c390a99d0a342d6d147b10e5676ac115f8fcf3bc2ffc598267feca58a6b3e3"
+  },
+  {
+   "id": "faulty",
+   "label": "Faulty fan: same machine, clips 1–6",
+   "file": "fan-id00-faulty.wav",
+   "seconds": 60,
+   "source": [
+    "6_dB_fan/fan/id_00/abnormal/00000000.wav",
+    "6_dB_fan/fan/id_00/abnormal/00000001.wav",
+    "6_dB_fan/fan/id_00/abnormal/00000002.wav",
+    "6_dB_fan/fan/id_00/abnormal/00000003.wav",
+    "6_dB_fan/fan/id_00/abnormal/00000004.wav",
+    "6_dB_fan/fan/id_00/abnormal/00000005.wav"
+   ],
+   "sha256": "3d3f8cf593a68e59a70d91c72bed7122382626e79657921005cb45d93aa1a10a"
+  },
+  {
+   "id": "normal",
+   "label": "Normal fan: clips 25–30 (never used for learning)",
+   "file": "fan-id00-normal.wav",
+   "seconds": 60,
+   "source": [
+    "6_dB_fan/fan/id_00/normal/00000024.wav",
+    "6_dB_fan/fan/id_00/normal/00000025.wav",
+    "6_dB_fan/fan/id_00/normal/00000026.wav",
+    "6_dB_fan/fan/id_00/normal/00000027.wav",
+    "6_dB_fan/fan/id_00/normal/00000028.wav",
+    "6_dB_fan/fan/id_00/normal/00000029.wav"
+   ],
+   "sha256": "53081f3b5a171e885e8531767a0b46466ecffbcac9ef7e7ca79faa34f0a5383a"
+  },
+  {
+   "id": "normal-fa",
+   "label": "Normal fan: clips 19–24 (never used for learning; Tappet raises a false alarm here)",
+   "file": "fan-id00-normal-fa.wav",
+   "seconds": 60,
+   "source": [
+    "6_dB_fan/fan/id_00/normal/00000018.wav",
+    "6_dB_fan/fan/id_00/normal/00000019.wav",
+    "6_dB_fan/fan/id_00/normal/00000020.wav",
+    "6_dB_fan/fan/id_00/normal/00000021.wav",
+    "6_dB_fan/fan/id_00/normal/00000022.wav",
+    "6_dB_fan/fan/id_00/normal/00000023.wav"
+   ],
+   "sha256": "3e77a9573f16c7ddc652cf776d216f8d3bb42a6bc2b8b011bc1f13655e3bfc45"
+  }
+ ]
+}

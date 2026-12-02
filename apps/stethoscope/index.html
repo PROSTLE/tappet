@@ -53,6 +53,11 @@
   <section>
     <h2>1. Sensors</h2>
     <button id="start">Start listening</button>
+    <button id="startRec" class="secondary">No machine nearby? Use a real recording</button>
+    <div id="recBox" hidden>
+      <label class="field">Playing <select id="recTrack"></select></label>
+      <p class="note" id="recNote"></p>
+    </div>
     <dl style="margin-top:10px">
       <dt>Mode</dt><dd id="mode">not started</dd>
       <dt>Motion rate (measured, last 5 s)</dt><dd id="motionHz">–</dd>

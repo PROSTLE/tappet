@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8"><title>Tappet replay eval</title>
+<pre id="out">running…</pre>
+<script type="module">
+import { evaluateMachine, PROTOCOL } from './eval.mjs';
+const q = new URLSearchParams(location.search);
+const getJson = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`); return r.json(); };
+try {
+  const cfg = await getJson('../../apps/stethoscope/config.json');
+  const data = q.get('data'), ids = q.get('ids').split(',');
+  const manifest = await getJson(`${data}/manifest.json`);
+  const result = { protocol: PROTOCOL, config: { alpha: cfg.alpha, cusum: cfg.cusum, audio: cfg.audio, learn: cfg.learn, quickLearn: cfg.quickLearn }, machines: {} };
+  for (const id of ids) result.machines[id] = await evaluateMachine(`${data}/${id}`, cfg, manifest[id]);
+  window.__result = result;
+} catch (e) { window.__error = String(e && e.stack || e); }
+document.getElementById('out').textContent = JSON.stringify(window.__result ?? window.__error, null, 1);
+</script>

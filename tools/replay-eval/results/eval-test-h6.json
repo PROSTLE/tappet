@@ -1,0 +1,177 @@
+{
+ "protocol": {
+  "learnClips": 18,
+  "heldOutNormal": [
+   18,
+   78
+  ],
+  "listenClips": 6,
+  "faultClips": 36,
+  "mixedNormalClips": 3
+ },
+ "config": {
+  "alpha": 0.05,
+  "cusum": {
+   "k": 2,
+   "h": 6,
+   "on": "surprise = -ln(p) per window"
+  },
+  "audio": {
+   "fftSize": 2048,
+   "bands": 6,
+   "minHz": 60,
+   "snapshotsPerWindow": 8,
+   "floorDb": -160
+  },
+  "learn": {
+   "fitSeconds": 60,
+   "calSeconds": 120
+  },
+  "quickLearn": {
+   "fitSeconds": 20,
+   "calSeconds": 40
+  }
+ },
+ "machines": {
+  "id_00": {
+   "learn": {
+    "clips": 18,
+    "windows": 180
+   },
+   "results": {
+    "full": {
+     "learnSeconds": 180,
+     "minP": 0.008264462809917356,
+     "normalListens": 10,
+     "normalListensChanged": 3,
+     "normalWindows": 600,
+     "normalWindowsFlagged": 56,
+     "normalWindowFlagRate": 0.09333333333333334,
+     "alpha": 0.05,
+     "faultListens": 6,
+     "faultListensChanged": 6,
+     "faultSecondsToChanged": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "mixedListens": 6,
+     "mixedAlarmedBeforeFault": 1,
+     "mixedDetected": 5,
+     "mixedSecondsAfterFault": [
+      null,
+      3,
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "quick": {
+     "learnSeconds": 60,
+     "minP": 0.024390243902439025,
+     "normalListens": 10,
+     "normalListensChanged": 8,
+     "normalWindows": 600,
+     "normalWindowsFlagged": 127,
+     "normalWindowFlagRate": 0.21166666666666667,
+     "alpha": 0.05,
+     "faultListens": 6,
+     "faultListensChanged": 6,
+     "faultSecondsToChanged": [
+      12,
+      6,
+      6,
+      10,
+      8,
+      4
+     ],
+     "mixedListens": 6,
+     "mixedAlarmedBeforeFault": 2,
+     "mixedDetected": 4,
+     "mixedSecondsAfterFault": [
+      null,
+      5,
+      6,
+      4,
+      null,
+      6
+     ]
+    }
+   }
+  },
+  "id_02": {
+   "learn": {
+    "clips": 18,
+    "windows": 180
+   },
+   "results": {
+    "full": {
+     "learnSeconds": 180,
+     "minP": 0.008264462809917356,
+     "normalListens": 10,
+     "normalListensChanged": 4,
+     "normalWindows": 600,
+     "normalWindowsFlagged": 22,
+     "normalWindowFlagRate": 0.03666666666666667,
+     "alpha": 0.05,
+     "faultListens": 6,
+     "faultListensChanged": 6,
+     "faultSecondsToChanged": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "mixedListens": 6,
+     "mixedAlarmedBeforeFault": 1,
+     "mixedDetected": 5,
+     "mixedSecondsAfterFault": [
+      2,
+      null,
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "quick": {
+     "learnSeconds": 60,
+     "minP": 0.024390243902439025,
+     "normalListens": 10,
+     "normalListensChanged": 5,
+     "normalWindows": 600,
+     "normalWindowsFlagged": 32,
+     "normalWindowFlagRate": 0.05333333333333334,
+     "alpha": 0.05,
+     "faultListens": 6,
+     "faultListensChanged": 6,
+     "faultSecondsToChanged": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "mixedListens": 6,
+     "mixedAlarmedBeforeFault": 1,
+     "mixedDetected": 5,
+     "mixedSecondsAfterFault": [
+      4,
+      null,
+      4,
+      4,
+      4,
+      4
+     ]
+    }
+   }
+  }
+ }
+}

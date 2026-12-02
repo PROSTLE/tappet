@@ -15,10 +15,10 @@
   "alpha": 0.05,
   "cusum": {
     "k": 2,
-    "h": 6,
+    "h": 18,
     "on": "surprise = -ln(p) per window"
   },
-  "cusumNote": "k = 2, h = 6 chosen by simulation with independent windows: at most 0.4% false alarms per 60 s listen (n = 120 calibration windows), a strong change detected in 3 s. Real windows are correlated, so the app shows the observed rate.",
+  "cusumNote": "k = 2 as before. h = 18 was chosen on real recordings of two industrial fans (MIMII id_04 and id_06, the tuning set): the smallest h with at most 1 of 20 normal 60 s listens saying 'changed'. The first value, h = 6, came from a simulation with independent windows and gave 9 of 20 on real audio, whose 1 s windows are correlated. Test-set results on two other fans: tools/replay-eval/RESULTS.md.",
   "motion": {
     "minHz": 40,
     "minSamplesPerWindow": 10

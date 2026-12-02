@@ -17,6 +17,7 @@ Fill this in as you go; the write-up quotes these counts. Judges include Kiro's 
 - `core/` and both apps (`apps/engine-life`, `apps/stethoscope`) were written with Claude Code on 28 Nov and passed the 29 tests that existed then. **Do not claim Kiro wrote them.** The 3 property tests at the end of `tests/signal.test.mjs` were written by Kiro.
 - What Kiro does (fill in only what really happens): run the specs to produce `design.md` + `tasks.md` and check each task against the code; the save hooks (parity, no-fakes) on every edit; the `reviewer` agent on each change; the `new-app` agent scaffolding a third app (laptop-fan monitor) live in the video; any bug a Kiro property test or hook catches.
 - Oracle-side scripts, the sensor probe, the landing page and the Pages workflow: see `DISCLOSURE.md`.
+- 2 Dec: Stethoscope's real-recording mode, `tools/replay-eval/` (MIMII fan evaluation), `tests/samples.test.mjs` and the `cusum.h` re-tune (6 → 18) were written with Claude Code, **not Kiro**. `apps/laptop-fan/` is still exactly as Kiro's `new-app` agent wrote it.
 
 ## PBT failures caught
 1. _

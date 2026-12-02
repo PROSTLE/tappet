@@ -7,7 +7,7 @@ const NS = 'http://www.w3.org/2000/svg';
 let cfg, store;
 let consumer = null;   // receives each finished window vector while learning or listening
 let current = null;    // record for the current machine + spot
-const sensors = { started: false, mode: null, motionTimes: [], buf: { x: [], y: [], z: [] }, spectra: [], analyser: null, audio: null, dropped: 0, ticks: 0, windowsSeen: 0, everMotion: false, lowRateWarned: false };
+const sensors = { source: 'sensors', recording: null, started: false, mode: null, motionTimes: [], buf: { x: [], y: [], z: [] }, spectra: [], analyser: null, audio: null, dropped: 0, ticks: 0, windowsSeen: 0, everMotion: false, lowRateWarned: false };
 let pendingPhoto = null; // photo of the spot chosen before 'Learn normal'
 
 // ---------- storage: IndexedDB, or memory with a visible warning ----------
@@ -99,7 +99,80 @@ async function start() {
   sensors.started = true;
   $('start').textContent = 'Listening to sensors';
   keepAwake();
-  setInterval(tick, (1000 * cfg.windowSeconds) / cfg.audio.snapshotsPerWindow);
+  startTicking();
+}
+
+const startTicking = () => setInterval(tick, (1000 * cfg.windowSeconds) / cfg.audio.snapshotsPerWindow);
+
+// ---------- a real recording instead of sensors (for judges and anyone without a machine at hand) ----------
+// The recording is played into the same AnalyserNode the microphone uses, so windowVector, learn and judge are unchanged.
+async function fetchOk(url) { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`); return r; }
+
+async function startRecording() {
+  $('start').disabled = true; $('startRec').disabled = true;
+  try {
+    const man = await (await fetchOk('./samples/manifest.json')).json();
+    let ctx;
+    try { ctx = new AudioContext({ sampleRate: man.sampleRate }); }
+    catch (e) { addNote(`The browser refused a ${man.sampleRate} Hz audio context (${e.message}), so it resamples the recording.`, 'warn'); ctx = new AudioContext(); }
+    await ctx.resume();
+    const an = ctx.createAnalyser();
+    an.fftSize = cfg.audio.fftSize;
+    an.smoothingTimeConstant = 0;
+    const speaker = ctx.createGain();
+    speaker.gain.value = 0.5;
+    speaker.connect(ctx.destination);
+    const buffers = new Map();
+    const rec = { ctx, an, speaker, man, buffers, src: null, track: null };
+    rec.load = async (id) => {
+      if (!buffers.has(id)) {
+        const t = man.tracks.find((x) => x.id === id);
+        if (!t) throw new Error(`no track ${id}`);
+        buffers.set(id, await ctx.decodeAudioData(await (await fetchOk(`./samples/${t.file}`)).arrayBuffer()));
+      }
+      return buffers.get(id);
+    };
+    // Start a track from its beginning and begin a fresh window, so windows line up with the recording.
+    rec.play = async (id) => {
+      const buf = await rec.load(id);
+      if (rec.src) rec.src.stop();
+      rec.src = ctx.createBufferSource();
+      rec.src.buffer = buf;
+      rec.src.loop = true;
+      rec.src.connect(an); rec.src.connect(speaker);
+      rec.src.start();
+      rec.track = id;
+      sensors.spectra = []; sensors.ticks = 0;
+      $('recTrack').value = id;
+    };
+    sensors.recording = rec;
+    sensors.source = 'recording';
+    sensors.analyser = an;
+    sensors.audio = { sampleRate: ctx.sampleRate, trackRate: man.sampleRate, bands: logBands(cfg.audio.bands, cfg.audio.minHz, ctx.sampleRate / 2) };
+    $('audioHz').textContent = `${man.sampleRate} (recording) / ${ctx.sampleRate} Hz`;
+    $('recTrack').replaceChildren(...man.tracks.map((t) => new Option(t.label, t.id)));
+    $('recNote').textContent = man.credit;
+    $('recBox').hidden = false;
+    await rec.play(man.tracks[0].id);
+    setMode('audio', 'Using a real recording instead of the phone\'s sensors.');
+    if (!$('machine').value.trim()) $('machine').value = man.machine;
+    if (!$('spot').value.trim()) $('spot').value = man.spot;
+    addNote(`Learn plays the first recording (${man.learnSeconds} s, the full learn). Then pick another recording and Listen.`);
+    sensors.started = true;
+    $('startRec').textContent = 'Playing a recording';
+    startTicking();
+    await loadMachine();
+  } catch (e) {
+    addNote(`Recording could not start: ${e.message}.`, 'err');
+    $('start').disabled = false; $('startRec').disabled = false;
+  }
+}
+
+async function onTrackChange() {
+  const rec = sensors.recording;
+  if (!rec) return;
+  try { await rec.play($('recTrack').value); }
+  catch (e) { addNote(`Could not play that recording: ${e.message}.`, 'err'); }
 }
 
 let wakeLock = null;
@@ -231,11 +304,13 @@ function refreshButtons() {
   $('learn').disabled = !sensors.started || busy || !named;
   const sameMode = current && current.mode === sensors.mode;
   $('listen').disabled = !sensors.started || busy || !current || !sameMode;
+  $('recTrack').disabled = busy;
   if (current && sensors.started && !sameMode) $('listenPhase').textContent = `Normal was learned with ${MODES[current.mode]}; sensors now run ${MODES[sensors.mode]}. Learn again or fix permissions.`;
 }
 
 // ---------- learn ----------
-function startLearn() {
+async function startLearn() {
+  if (sensors.recording) await sensors.recording.play(sensors.recording.man.tracks[0].id);
   const secs = $('quick').checked ? cfg.quickLearn : cfg.learn;
   const need = secs.fitSeconds + secs.calSeconds;
   const windows = [];
@@ -285,7 +360,8 @@ function showVerdict(r, live) {
   drawChart(r);
 }
 
-function startListen() {
+async function startListen() {
+  if (sensors.recording) await sensors.recording.play($('recTrack').value);
   const windows = [], knownNormal = $('knownNormal').checked, rec = current;
   consumer = async (v) => {
     windows.push(v);
@@ -295,7 +371,7 @@ function startListen() {
     showVerdict(r, windows.length < cfg.listenSeconds);
     if (windows.length < cfg.listenSeconds) return;
     consumer = null;
-    rec.listens.push({ at: new Date().toISOString(), changed: r.changed, onsetIndex: r.onsetIndex, alarmIndex: r.alarmIndex, flagged: r.flagged, windows: r.windows, knownNormal });
+    rec.listens.push({ at: new Date().toISOString(), source: sensors.recording ? `recording:${sensors.recording.track}` : 'sensors', changed: r.changed, onsetIndex: r.onsetIndex, alarmIndex: r.alarmIndex, flagged: r.flagged, windows: r.windows, knownNormal });
     try { await store.put(rec); $('listenPhase').textContent = 'Listen saved.'; }
     catch (e) { $('listenPhase').textContent = `Listen not saved: ${e.message}.`; }
     $('knownNormal').checked = false;
@@ -321,6 +397,8 @@ async function main() {
   catch (e) { store = memoryStore(); $('storeNote').textContent = `History is kept only until you close this page: ${e.message}.`; $('storeNote').className = 'note warn'; }
   await refreshMachineList();
   $('start').addEventListener('click', start);
+  $('startRec').addEventListener('click', startRecording);
+  $('recTrack').addEventListener('change', onTrackChange);
   $('learn').addEventListener('click', startLearn);
   $('listen').addEventListener('click', startListen);
   $('spotPhoto').addEventListener('change', onPhoto);
